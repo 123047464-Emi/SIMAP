@@ -2,7 +2,7 @@ import re
 import pandas as pd
 from pathlib import Path
 
-carpeta = Path(r"C:/Users/EmilyHernand/Documents/Modelo prediccion/DatosSucios")
+carpeta = Path(r"C:/Users/emily/SIMAP/BACKEND/DatosSucios")
 
 archivos = list(carpeta.glob("*.txt"))
 

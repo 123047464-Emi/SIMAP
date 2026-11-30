@@ -2,7 +2,7 @@ from sklearn.model_selection import train_test_split
 import pandas as pd
 import ydf
 
-data = pd.read_csv("C:/Users/EmilyHernand/Documents/Modelo prediccion/Dataset_Entrenamiento.csv")
+data = pd.read_csv("C:/Users/emily/SIMAP/BACKEND/Dataset_Entrenamiento.csv")
 
 def entrenar_modelo(
     df=data,

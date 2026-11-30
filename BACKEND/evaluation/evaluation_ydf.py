@@ -14,7 +14,7 @@ TEST_SIZE = 0.2
 RANDOM_STATE = 42
 
 DATASET_PATH = (
-    "C:/Users/EmilyHernand/Documents/Modelo prediccion/Dataset_unido.csv"
+    "C:/Users/emily/SIMAP/BACKEND/Dataset_unido.csv"
 )
 
 

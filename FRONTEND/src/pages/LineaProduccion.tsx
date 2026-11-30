@@ -11,9 +11,10 @@ function LineaProduccion(){
         <div className="card-line">
             <h1>BMW EVO</h1>
             <div className="card-style">
-                <Cards titulo= 'Maquinas' valor= {6} color="#00A6CE" icono={<IoSettingsSharp/>}/>
-                <Cards titulo='En funcionamiento' valor={6} color= "#19c70c" icono={<CiCircleCheck />} />
+                <Cards titulo= 'Maquinas' valor= {9} color="#00A6CE" icono={<IoSettingsSharp/>}/>
+                <Cards titulo='En funcionamiento' valor={9} color= "#19c70c" icono={<CiCircleCheck />} />
                 <Cards titulo="Con alarma" valor={0} color= "#ffd426" icono={<GiAlarmClock />}/>
+                <Cards titulo="Crítico" valor={0} color= "#a40202" icono={<GiAlarmClock />}/>
             </div>
             <VisorMaquina3D/>
             <LeyendaEstado/>

@@ -2,9 +2,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-datos_procesos = pd.read_csv(r"C:/Users/EmilyHernand/Documents/Modelo prediccion/procesos_unidos.csv")
+datos_procesos = pd.read_csv(r"C:/Users/emily/SIMAP/BACKEND/procesos_unidos.csv")
 
-datos_pesos = pd.read_csv(r"C:/Users/EmilyHernand/Documents/Modelo prediccion/Dataset_pesos.csv")
+datos_pesos = pd.read_csv(r"C:/Users/emily/SIMAP/BACKEND/Dataset_pesos.csv")
 
 # Conversion de fechas
 

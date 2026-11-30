@@ -2,9 +2,9 @@ from sklearn.preprocessing import LabelEncoder
 import pandas as pd
 
 
-datos_procesos = pd.read_csv(r"C:/Users/EmilyHernand\Documents/Modelo prediccion/Dataset_proceso3.csv")
+datos_procesos = pd.read_csv(r"C:/Users/emily/SIMAP/BACKEND/Dataset_proceso3.csv")
 
-datos_pesos = pd.read_csv(r"C:/Users/EmilyHernand/Documents/Modelo prediccion/Dataset_pesos.csv")
+datos_pesos = pd.read_csv(r"C:/Users/emily/SIMAP/BACKEND/Dataset_pesos.csv")
 print(f"Variables:\n {datos_procesos.shape}")
 # Analisis
 #08 del 21, 09 a 21, 09 a 23

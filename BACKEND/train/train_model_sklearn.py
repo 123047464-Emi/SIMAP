@@ -10,8 +10,8 @@ from sklearn.ensemble import RandomForestClassifier
 import matplotlib.pyplot as plt
 import joblib 
 
-df=pd.read_excel('C:/Users/EmilyHernand/Documents/Modelo prediccion/Datasets/dataset_pruebas_preparado.xlsx')
-data_original=pd.read_excel('C:/Users/EmilyHernand/Documents/Modelo prediccion/Datasets/dataset_pruebas.xlsx') 
+df=pd.read_excel('C:/Users/emily/SIMAP/BACKEND/Datasets/dataset_pruebas_preparado.xlsx')
+data_original=pd.read_excel('C:/Users/emily/SIMAP/BACKEND/Datasets/dataset_pruebas.xlsx') 
 
 X=df
 y=data_original["anomaly"]

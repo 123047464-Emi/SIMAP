@@ -5,12 +5,11 @@ import * as THREE from 'three';
 import Base from './Piezas/Base';
 import Gabinete from './Piezas/Gabinete';
 import Estructura from './Piezas/Estructura';
-import Cabezales from './Piezas/Cabezales';
 //import Bascula from './Piezas/Bascula';
 //import Cartuchos from './Piezas/Cartuchos';
 import TorreLuz from './Piezas/TorreLuz';
 import type { EstadoMaquina } from './Piezas/TorreLuz';
-
+import BrazoRobot from './Piezas/BrazoRobot';
 
 // Función para construir la máquina Atornillador
 function Assembly() {
@@ -19,8 +18,8 @@ function Assembly() {
     const maquina = new THREE.Group();
 
 
-    // Creamos los cabezales dosificadores
-    const cabezales = Cabezales();
+    // Creamos el brazo robótico
+    const brazo = BrazoRobot();
 
     // Creamos la torre de luz
     const torre = TorreLuz();
@@ -28,7 +27,7 @@ function Assembly() {
 
     // Agregamos todas las piezas al grupo de la máquina
     // El orden importa porque el visor utiliza la primera pieza (Base)
-    maquina.add(Base(),Gabinete(),Estructura(),torre);
+    maquina.add(Base(), Gabinete(), Estructura(), brazo, torre);
 
     // Definimos el estado inicial de la máquina
     let estado: EstadoMaquina = 'normal';
@@ -39,11 +38,11 @@ function Assembly() {
         // Actualizamos el estado actual
         estado = nuevoEstado;
 
-        // Definimos la velocidad de los cabezales según el estado
+        // Definimos la velocidad del brazo según el estado
         const velocidades = {normal: 1,advertencia: 0.5,falla: 0};
 
         // Aplicamos la velocidad correspondiente
-        cabezales.userData.fijarVelocidad(velocidades[nuevoEstado]);
+        brazo.userData.fijarVelocidad(velocidades[nuevoEstado]);
 
     };
 
@@ -52,8 +51,8 @@ function Assembly() {
     // Recibe el tiempo transcurrido en segundos
     maquina.userData.actualizar = (tiempoActual: number) => {
 
-        // Actualizamos el movimiento de los cabezales
-        cabezales.userData.actualizar(tiempoActual);
+        // Actualizamos el movimiento del brazo
+        brazo.userData.actualizar(tiempoActual);
 
         // Actualizamos la torre de luz según el estado de la máquina
         torre.userData.actualizar(estado, tiempoActual);

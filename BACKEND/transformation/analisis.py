@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 
-datos_unidos=pd.read_csv('C:/Users/EmilyHernand/Documents/Modelo prediccion/Dataset_Entrenamiento.csv')
+datos_unidos=pd.read_csv('C:/Users/emily/SIMAP/BACKEND/Dataset_Entrenamiento.csv')
 
 print("\nPrimeros registros:")
 print(datos_unidos.head())

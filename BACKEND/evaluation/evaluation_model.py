@@ -13,7 +13,7 @@ TEST_SIZE = 0.2
 RANDOM_STATE = 42
 
 # Cargar dataset
-data = pd.read_csv("C:/Users/EmilyHernand/Documents/Modelo prediccion/Dataset.csv")
+data = pd.read_csv("C:/Users/emily/SIMAP/BACKEND/Dataset.csv")
 
 # Igual que en entrenamiento
 data = data.dropna(subset=[Target])
