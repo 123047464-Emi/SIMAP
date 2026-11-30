@@ -16,7 +16,9 @@ function LineaProduccion(){
                 <Cards titulo="Con alarma" valor={0} color= "#ffd426" icono={<GiAlarmClock />}/>
                 <Cards titulo="Crítico" valor={0} color= "#a40202" icono={<GiAlarmClock />}/>
             </div>
-            <VisorMaquina3D/>
+            <div>
+                <VisorMaquina3D/>
+            </div>
             <LeyendaEstado/>
         </div>
     );

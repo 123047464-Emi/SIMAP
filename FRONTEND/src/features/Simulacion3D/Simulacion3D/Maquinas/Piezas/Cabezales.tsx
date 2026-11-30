@@ -218,7 +218,7 @@ function Cabezales() {
 
 
     // Variables para controlar el movimiento de los cabezales
-    let velocidad = 1;
+    let velocidad = 2;
     let tiempo = 0;
     let tiempoAnterior = 0;
 

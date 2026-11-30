@@ -4,7 +4,7 @@ import BrazoRobot from './Piezas/BrazoRobot';
 function RobotGigante(){
 
     const Brazo=BrazoRobot(2.5);
-
+    
     return Brazo;
 }
 

@@ -39,8 +39,8 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
     }
 
     //Base fija del robot
-    const plataforma=cilindro(0.3,0.3,0.1, gris, 0, 0.05, 0, {metalness:0.6});
-    const base=cilindro(0.22,0.25,0.2, negro, 0,0.2,0);
+    const plataforma=cilindro(0.3,0.3, 1, gris, 0, 0.05, 0, {metalness:0.6});
+    const base=cilindro(0.22,-1,0.2, negro, 0,0.2,0);
 
     robot.add(plataforma,base);
 
@@ -94,7 +94,7 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
     muñeca.add(pinza);
 
     //Variables para controlar el movimiento
-    let velocidad=1;
+    let velocidad=3;
     let tiempo=0;
     let tiempoAnterior=0;
 

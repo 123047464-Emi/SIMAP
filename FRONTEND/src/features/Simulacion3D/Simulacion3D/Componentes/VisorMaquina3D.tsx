@@ -6,9 +6,11 @@ import GapFiller from "../Maquinas/GapFiller";
 import Atornillador from "../Maquinas/Atornillador";
 import Assembly from "../Maquinas/Assembly";
 //import Retrabajo from "../Maquinas/Retrabajo";
-import RobotGigante from "../Maquinas/Robot";
+//import RobotGigante from "../Maquinas/Robot";
 import AFT from "../Maquinas/AFT";
-
+import BrazoRobot from "../Maquinas/Piezas/BrazoRobot";
+import Router from "../Maquinas/Router";
+import Banda from "../Maquinas/Piezas/conveyor";
 
 function VisorMaquina3D() {
   const contenedorRef = useRef<HTMLDivElement>(null);
@@ -21,12 +23,7 @@ function VisorMaquina3D() {
     escena.background = new THREE.Color("#ffffff");
 
     // Cámara
-    const camara = new THREE.PerspectiveCamera(
-      45,
-      600 / 400,
-      0.1,
-      1000
-    );
+    const camara = new THREE.PerspectiveCamera(45, 600 / 400, 0.1, 1000);
 
     camara.position.set(10, 8, 12);
     camara.lookAt(0, 0, 0);
@@ -88,11 +85,11 @@ function VisorMaquina3D() {
     const Assembly3=Assembly();
 
     //-----------------------------------------------------------------------------
-    const RobotBrazo=RobotGigante();
-    RobotBrazo.position.set(-4, 1, 10);
+    const RobotBrazo=BrazoRobot(3);
+    RobotBrazo.position.set(-4, 0, 10);
 
-    const RobotBrazo2=RobotGigante();
-    RobotBrazo2.position.set(-2, 1, 18);
+    const RobotBrazo2=BrazoRobot(3);
+    RobotBrazo2.position.set(-2, 0, 18);
     //------------------------------------------------------------------------------
     //Posicion de maquinas, una detras de otra
     GapFiller1.position.set(-8, 0, 0);
@@ -150,16 +147,41 @@ function VisorMaquina3D() {
     AFT8.position.set(0.5, 0, 18.9);
     AFT8.rotation.y=-Math.PI/2;
 
+        //-----------------------------------------------------------------------------
+    const AFT01=AFT();
+    AFT01.position.set(-17, 0, -3);
+
+    const AFT02=AFT();
+    AFT02.position.set(-19.4, 0, -3);
+
+    const AFT03=AFT();
+    AFT03.position.set(-17, 0, 4);
+    AFT03.rotation.y=Math.PI;
+
+    const AFT04=AFT();
+    AFT04.position.set(-19.4, 0, 4);
+    AFT04.rotation.y=Math.PI;
+
+    //----------------------------------------------------------
+    const Brazo3=BrazoRobot(3);
+    Brazo3.position.set(-18, 0, 0);
+
+    //--------------------------------------------------------------
+    const Router1=Router();
+    Router1.position.set(-20,  0, 6.5);
+    Router1.rotation.y=Math.PI/2;
+
+    //-----------------------------------------------------
+    const banda1 = Banda();
+    banda1.position.set(-12,-1,-0.8);
+
 
     escena.add(GapFiller1,GapFiller2, GapFiller3, Assembly1, Atornillador1, Assembly2, 
-      Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8);
+      Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8,  AFT01, AFT02,AFT03, AFT04, Brazo3, Router1, banda1);
 
      // Reunimos las máquinas que tienen movimiento
-    const maquinas3D: THREE.Group[] = [
-      GapFiller1, GapFiller2, GapFiller3,
-      Atornillador1, Atornillador2, Atornillador3,
-      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2
-    ];
+    const maquinas3D: THREE.Group[] = [GapFiller1, GapFiller2, GapFiller3, Atornillador1, Atornillador2, Atornillador3,
+      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1];
 
     // Guardamos el momento en que inicia la animación
     const inicio = performance.now();
