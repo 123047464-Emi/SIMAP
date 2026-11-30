@@ -173,15 +173,21 @@ function VisorMaquina3D() {
 
     //-----------------------------------------------------
     const banda1 = Banda();
-    banda1.position.set(-12,-1,-0.8);
+    banda1.position.set(-11,-1,-1);
+
+     //-----------------------------------------------------
+    const banda2 = Banda();
+    banda2.position.set(11,-1,6);
+    banda2.rotation.y=Math.PI/2
+
 
 
     escena.add(GapFiller1,GapFiller2, GapFiller3, Assembly1, Atornillador1, Assembly2, 
-      Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8,  AFT01, AFT02,AFT03, AFT04, Brazo3, Router1, banda1);
+      Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8,  AFT01, AFT02,AFT03, AFT04, Brazo3, Router1, banda1, banda2);
 
      // Reunimos las máquinas que tienen movimiento
     const maquinas3D: THREE.Group[] = [GapFiller1, GapFiller2, GapFiller3, Atornillador1, Atornillador2, Atornillador3,
-      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1];
+      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1, banda2];
 
     // Guardamos el momento en que inicia la animación
     const inicio = performance.now();

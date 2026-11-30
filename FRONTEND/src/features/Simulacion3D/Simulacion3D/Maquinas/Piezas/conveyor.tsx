@@ -9,7 +9,7 @@ import {
 
 // Función para crear una banda transportadora
 // Recibe el largo de la banda (por defecto 6)
-function Banda(largo = 6) {
+function Banda(largo = 4) {
 
     // Creamos un grupo para guardar todas las piezas de la banda
     const banda = new THREE.Group();
@@ -18,7 +18,7 @@ function Banda(largo = 6) {
     banda.position.set(0, Y_PISO, 0);
 
     // Definimos las medidas de la banda
-    const ancho = 0.6;
+    const ancho = 0.9;
     const alturaBanda = 1.5;
 
     // Definimos los colores
