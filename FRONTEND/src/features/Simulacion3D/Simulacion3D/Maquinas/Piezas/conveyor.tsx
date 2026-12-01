@@ -9,7 +9,7 @@ import {
 
 // Función para crear una banda transportadora
 // Recibe el largo de la banda (por defecto 6)
-function Banda(largo = 4) {
+function Banda(largo = 4, direccion=1) {
 
     // Creamos un grupo para guardar todas las piezas de la banda
     const banda = new THREE.Group();
@@ -186,20 +186,18 @@ function Banda(largo = 4) {
 
         // Movemos las marcas hacia la derecha
         // El operador % hace que, al llegar al final, regresen al inicio
+        // // Movemos las marcas hacia la dirección indicada
         marcas.forEach((marca, i) => {
-
-            marca.position.x =
-                ((i * espacioMarcas + desplazamiento) % largo) - largo / 2;
-
+        const posicion = ((i * espacioMarcas + desplazamiento * direccion) % largo + largo) % largo;
+        marca.position.x = posicion - largo / 2;
         });
 
 
-        // Movemos las piezas con la misma lógica
+        // Movemos los paquetes hacia la dirección indicada
         piezas.forEach((pieza, i) => {
 
-            pieza.position.x =
-                ((i * espacioPiezas + desplazamiento) % largo) - largo / 2;
-
+        const posicion =((i * espacioPiezas + desplazamiento * direccion) % largo + largo) % largo;
+        pieza.position.x = posicion - largo / 2;
         });
 
     };
