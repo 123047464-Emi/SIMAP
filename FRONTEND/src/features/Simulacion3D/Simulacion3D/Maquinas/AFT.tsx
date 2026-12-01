@@ -1,9 +1,16 @@
 import * as THREE from 'three';
 import Gabinete from './Piezas/Gabinete';
+import type { EstadoMaquina } from './Piezas/TorreLuz';
+import TorreLuz from './Piezas/TorreLuz';
 
 function AFT(){
 
     const MaquinaAFT= new THREE.Group();
+
+    //Creamos la  torre de luz
+    const torre = TorreLuz();
+    torre.position.set(0, 1.3, 0);
+    MaquinaAFT.add(torre);
 
     const base1=Gabinete();
     MaquinaAFT.add(base1);
@@ -31,8 +38,19 @@ function AFT(){
 
     MaquinaAFT.add(base5);
 
+    let estado: EstadoMaquina = 'normal';
+
+     // Recibe el tiempo transcurrido en segundos
+    MaquinaAFT.userData.actualizar = (tiempoActual: number) => {
+        // Actualizamos la torre de luz según el estado de la máquina
+        torre.userData.actualizar(estado, tiempoActual);
+
+    };
+
 
     return MaquinaAFT;
+
+    
 }
 
 export default AFT;
