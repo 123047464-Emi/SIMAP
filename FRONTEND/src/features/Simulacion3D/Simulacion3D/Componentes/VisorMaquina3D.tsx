@@ -114,11 +114,11 @@ function VisorMaquina3D() {
     //maquina1.position.x=-3;
     //-----------------------------------------------------------------------------
   const AFT1=AFT();
-  AFT1.position.set(-7, 0, 9);
+  AFT1.position.set(-7, 0, 9.5);
   AFT1.rotation.y=Math.PI/2;
 
   const AFT2=AFT();
-  AFT2.position.set(-7, 0, 11.4);
+  AFT2.position.set(-7, 0, 11.9);
   AFT2.rotation.y=Math.PI/2;
 
   const AFT3=AFT();
@@ -189,16 +189,16 @@ function VisorMaquina3D() {
   banda7.position.set(-15,-1, 0.5);
   banda7.rotation.y=Math.PI/2;
 
-  //----------------------------------------------------
-  const labelCheck = LabelCheck();
+  //----------------------------|------------------------
+  const labelCheck = LabelCheck(56);
   labelCheck.position.set(-9.3, 0, 14);
   labelCheck.rotation.y=Math.PI;
 
-  const labelCheck1 = LabelCheck();
+  const labelCheck1 = LabelCheck(4);
   labelCheck1.position.set(-11.6, 0, 14);
   labelCheck1.rotation.y=Math.PI;
 
-  const labelCheck2 = LabelCheck();
+  const labelCheck2 = LabelCheck(4);
   labelCheck2.position.set(-13.6, 0, 14);
   labelCheck2.rotation.y=Math.PI;
   const banda8 = Banda(4, 1);
@@ -206,16 +206,23 @@ function VisorMaquina3D() {
   banda8.rotation.y=Math.PI/2;
 
   //----------------------------------
-  const jaula1=Jaula();
-  jaula1.position.set(-25, 0, 10)
+  const jaula1=Jaula(7, 5,  6);
+  jaula1.position.set(-18.2, -1, 0.5)
+  jaula1.rotation.y=Math.PI/2;
+
+  const jaula2=Jaula(5, 5,  6);
+  jaula2.position.set(-4, -1, 10.7)
+
+  const jaula3=Jaula(5, 5,  6);
+  jaula3.position.set(-2.6, -1, 17.7)
 
     escena.add(GapFiller1,GapFiller2, GapFiller3, Assembly1, Atornillador1, Assembly2, 
       Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8,  AFT01, AFT02,AFT03, AFT04, Brazo3, Router1, 
-      banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1);
+      banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1, jaula2, jaula3);
 
      // Reunimos las máquinas que tienen movimiento
     const maquinas3D: THREE.Group[] = [GapFiller1, GapFiller2, GapFiller3, Atornillador1, Atornillador2, Atornillador3,
-      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1];
+      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1,  jaula2, jaula3];
 
     // Guardamos el momento en que inicia la animación
     const inicio = performance.now();

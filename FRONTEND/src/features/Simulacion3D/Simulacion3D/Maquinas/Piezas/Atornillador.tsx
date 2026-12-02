@@ -139,18 +139,7 @@ function Atornillado() {
     const cabezal = new THREE.Group();
 
     // Creamos el carro que se mueve sobre el riel
-    const carro = caja(
-        0.34,
-        0.16,
-        0.24,
-        '#8f969c',
-        0,
-        alturaRiel,
-        posicionZ,
-        {
-            metalness: 0.6
-        }
-    );
+    const carro = caja(0.34,0.16,0.24,'#8f969c',0,alturaRiel,posicionZ,{metalness: 0.6});
 
     cabezal.add(carro);
 

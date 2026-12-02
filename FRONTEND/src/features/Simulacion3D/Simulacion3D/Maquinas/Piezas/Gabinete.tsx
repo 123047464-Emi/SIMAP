@@ -14,7 +14,7 @@ import {
 
 
 // Función para crear el gabinete inferior de la máquina
-function Gabinete() {
+function Gabinete(ancho: number) {
 
     // Creamos un grupo para guardar todas las piezas del gabinete
     const gabinete = new THREE.Group();

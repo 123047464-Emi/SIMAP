@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {ANCHO,FONDO,ALTO_VITRINA,Y_VITRINA,Y_TECHO,caja,etiqueta} from '../Piezas/Materiales'
 
 // Función para crear la estructura de la vitrina superior
-function Estructura() {
+function Estructura(ancho: number) {
 
     // Creamos un grupo para guardar todas las piezas de la estructura
     const estructura = new THREE.Group();

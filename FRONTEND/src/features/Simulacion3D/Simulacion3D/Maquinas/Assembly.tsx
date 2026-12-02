@@ -12,11 +12,10 @@ import type { EstadoMaquina } from './Piezas/TorreLuz';
 import BrazoRobot from './Piezas/BrazoRobot';
 
 // Función para construir la máquina Atornillador
-function Assembly() {
-
+function Assembly(ancho: number) {
+    //como hago para ue el ancho de la maquina assemby pueda cambiarsela en el visor de la maquina3d sin akterar las otras que cree}
     // Creamos un grupo para reunir todas las piezas de la máquina
     const maquina = new THREE.Group();
-
 
     // Creamos el brazo robótico
     const brazo = BrazoRobot();
@@ -27,7 +26,7 @@ function Assembly() {
 
     // Agregamos todas las piezas al grupo de la máquina
     // El orden importa porque el visor utiliza la primera pieza (Base)
-    maquina.add(Base(), Gabinete(), Estructura(), brazo, torre);
+    maquina.add(Base(ancho), Gabinete(ancho), Estructura(ancho), brazo, torre);
 
     // Definimos el estado inicial de la máquina
     let estado: EstadoMaquina = 'normal';

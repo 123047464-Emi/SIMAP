@@ -14,7 +14,7 @@ function crearTexturaMalla() {
     const contexto = lienzo.getContext('2d')!;
 
     // Dibujamos solo las líneas, el resto queda transparente
-    contexto.strokeStyle = '#b9bec3';
+    contexto.strokeStyle = '#e2e2e2';
     contexto.lineWidth = 10;
     contexto.strokeRect(0, 0, lienzo.width, lienzo.height);
 
@@ -32,7 +32,7 @@ function crearTexturaMalla() {
 
 // Función para crear una cerca de seguridad con malla y panel cerrado
 // Recibe el ancho, el fondo y el alto de la cerca
-function Cerca(ancho = 8, fondo = 6, alto = 7.2) { //ancho= 4, fondo = 3, alto = 2.2
+function Cerca(ancho = 4, fondo = 3, alto = 2.2) { //ancho= 4, fondo = 3, alto = 2.2
 
     // Creamos un grupo para guardar todas las piezas de la cerca
     const cerca = new THREE.Group();
@@ -46,7 +46,7 @@ function Cerca(ancho = 8, fondo = 6, alto = 7.2) { //ancho= 4, fondo = 3, alto =
     const aluminio = '#e8eaec';
 
     // Tamaño de cada cuadro de la malla
-    const tamanoCuadro = 0.1;
+    const tamanoCuadro = 0.2;
 
     // Creamos la textura una sola vez y la reutilizamos en todas las paredes
     const texturaBase = crearTexturaMalla();
@@ -77,7 +77,7 @@ function Cerca(ancho = 8, fondo = 6, alto = 7.2) { //ancho= 4, fondo = 3, alto =
         }
 
         //Creamos el panel inferior cerrado
-        const panelInferior = caja(largo, altoInferior - 0.06, 0.03, '#1b1d1f', 0, altoInferior / 2, 0);
+        const panelInferior = caja(largo, altoInferior - 0.06, 0.03, '#b8c1c6', 0, altoInferior / 2, 0);
         pared.add(panelInferior);
 
 
@@ -114,17 +114,17 @@ function Cerca(ancho = 8, fondo = 6, alto = 7.2) { //ancho= 4, fondo = 3, alto =
     //Creamos las cuatro paredes de la cerca
     const paredfrente= ParedMaya(ancho);
     const paredAtras=ParedMaya(ancho);
-    const paredIzquierda=ParedMaya(fondo);
-    const paredDerecha=ParedMaya(fondo);
+    //const paredIzquierda=ParedMaya(fondo);
+    //const paredDerecha=ParedMaya(fondo);
 
     //Calculamos la posicion ddde la pared para que quede una a lado de la otra
     paredfrente.position.set(0, 0, fondo / 2);
     paredAtras.position.set(0,0,-fondo/2);
-    paredIzquierda.position.set(-ancho/2,0,0);
-    paredIzquierda.rotation.y=Math.PI/2;
-    paredDerecha.position.set(ancho/2,0,0);
-    paredDerecha.rotation.y=Math.PI/2;  
-    cerca.add(paredfrente, paredAtras, paredIzquierda, paredDerecha);
+    //paredIzquierda.position.set(-ancho/2,0,0);
+    //paredIzquierda.rotation.y=Math.PI/2;
+    //paredDerecha.position.set(ancho/2,0,0);
+    //paredDerecha.rotation.y=Math.PI/2;  
+    cerca.add(paredfrente, paredAtras);
     // Regresamos el grupo con toda la cerca
     return cerca;
 }

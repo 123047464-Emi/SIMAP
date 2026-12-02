@@ -7,13 +7,13 @@ import Estructura from './Piezas/Estructura';
 import TorreLuz from './Piezas/TorreLuz';
 import type { EstadoMaquina } from './Piezas/TorreLuz';
 
-function LabelCheck() {
+function LabelCheck(ancho: number) {
 
   // Creamos un grupo para reunir todas las piezas
   const maquina = new THREE.Group();
 
   // Creamos la estructura
-  const estructura = Estructura().clone();
+  const estructura = Estructura(ancho).clone();
 
   // Oscurecemos únicamente los paneles transparentes
   estructura.traverse((objeto) => {
