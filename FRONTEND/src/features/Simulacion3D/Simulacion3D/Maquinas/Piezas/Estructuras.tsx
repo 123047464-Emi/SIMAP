@@ -4,14 +4,14 @@ import * as THREE from 'three';
 import {ANCHO,FONDO,ALTO_VITRINA,Y_VITRINA,Y_TECHO,caja,etiqueta} from '../Piezas/Materiales'
 
 // Función para crear la estructura de la vitrina superior
-function Estructura(ancho: number) {
+function Estructura(ancho: number = ANCHO) {
 
     // Creamos un grupo para guardar todas las piezas de la estructura
     const estructura = new THREE.Group();
 
     // Calculamos las posiciones y medidas que vamos a utilizar
     const centroVitrina = Y_VITRINA + ALTO_VITRINA / 2;
-    const mitadAncho = ANCHO / 2;
+    const mitadAncho = ancho / 2;
     const mitadFondo = FONDO / 2;
 
     // Definimos el grosor y color de los perfiles
@@ -21,7 +21,7 @@ function Estructura(ancho: number) {
 
     // Creamos el piso interior de la vitrina
     const pisoInterior = caja(
-        ANCHO - 0.1,
+        ancho - 0.1,
         0.04,
         FONDO - 0.1,
         '#2b2f33',
@@ -35,7 +35,7 @@ function Estructura(ancho: number) {
 
     // Creamos la tapa superior de la vitrina
     const tapaSuperior = caja(
-        ANCHO,
+        ancho,
         0.06,
         FONDO,
         aluminio,
@@ -104,7 +104,7 @@ function Estructura(ancho: number) {
         for (const z of [-1, 1]) {
 
             const barra = caja(
-                ANCHO,
+                ancho,
                 0.1,
                 perfil,
                 aluminio,
@@ -202,7 +202,7 @@ function Estructura(ancho: number) {
     // Creamos el fondo opaco de la vitrina
     // Esto ayuda a darle profundidad al interior de la máquina
     const fondoInterior = caja(
-        ANCHO - 0.2,
+        ancho - 0.2,
         altoVidrio,
         0.04,
         '#dfe3e6',
@@ -285,7 +285,7 @@ function Estructura(ancho: number) {
 
     // Creamos la iluminación interior de la vitrina
     const luzInterior = caja(
-        ANCHO - 0.5,
+        ancho - 0.5,
         0.03,
         0.25,
         '#ffffff',

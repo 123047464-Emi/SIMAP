@@ -10,15 +10,17 @@ import Estructura from './Piezas/Estructura';
 import TorreLuz from './Piezas/TorreLuz';
 import type { EstadoMaquina } from './Piezas/TorreLuz';
 import BrazoRobot from './Piezas/BrazoRobot';
+import { ANCHO } from './Piezas/Materiales';
 
 // Función para construir la máquina Atornillador
-function Assembly(ancho: number) {
+function Assembly(ancho: number = ANCHO) {
     //como hago para ue el ancho de la maquina assemby pueda cambiarsela en el visor de la maquina3d sin akterar las otras que cree}
     // Creamos un grupo para reunir todas las piezas de la máquina
     const maquina = new THREE.Group();
 
     // Creamos el brazo robótico
     const brazo = BrazoRobot();
+    //brazo.position.set(0.5, 0, 0); // Posición inicial del brazo
 
     // Creamos la torre de luz
     const torre = TorreLuz();

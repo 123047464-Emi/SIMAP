@@ -10,10 +10,11 @@ import Estructura from './Piezas/Estructura';
 import TorreLuz from './Piezas/TorreLuz';
 import type { EstadoMaquina } from './Piezas/TorreLuz';
 import Atornillado from './Piezas/Atornillador';
+import { ANCHO } from './Piezas/Materiales';
 
 
 // Función para construir la máquina Atornillador
-function Atornillador(ancho: number) {
+function Atornillador(ancho: number = ANCHO) {
 
     // Creamos un grupo para reunir todas las piezas de la máquina
     const maquina = new THREE.Group();

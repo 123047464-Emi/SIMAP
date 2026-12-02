@@ -2,7 +2,6 @@
 import * as THREE from 'three';
 
 import {
-    ANCHO,
     FONDO,
     Y_PISO,
     ALTO_RUEDA,
@@ -11,17 +10,18 @@ import {
     caja,
     cilindro
 } from '../Piezas/Materiales';
+import { ANCHO } from '../Piezas/Materiales';
 
 
 // Función para crear el gabinete inferior de la máquina
-function Gabinete(ancho: number) {
+function Gabinete(ancho: number = ANCHO) {
 
     // Creamos un grupo para guardar todas las piezas del gabinete
     const gabinete = new THREE.Group();
 
     // Calculamos las posiciones y medidas que vamos a utilizar
     const centroGabinete = Y_GABINETE + ALTO_GABINETE / 2;
-    const mitadAncho = ANCHO / 2;
+    const mitadAncho = ancho / 2;
     const mitadFondo = FONDO / 2;
 
     // Definimos los colores del gabinete
@@ -31,7 +31,7 @@ function Gabinete(ancho: number) {
 
     // Creamos el cuerpo principal del gabinete
     const cuerpo = caja(
-        ANCHO,
+        ancho,
         ALTO_GABINETE,
         FONDO,
         colorCuerpo,
@@ -49,11 +49,11 @@ function Gabinete(ancho: number) {
 
         // Puerta del gabinete
         const puerta = caja(
-            ANCHO / 2 - 0.1,
+            ancho / 2 - 0.1,
             ALTO_GABINETE - 0.2,
             0.03,
             colorPuerta,
-            x * (ANCHO / 4),
+            x * (ancho / 4),
             centroGabinete,
             mitadFondo + 0.01
         );

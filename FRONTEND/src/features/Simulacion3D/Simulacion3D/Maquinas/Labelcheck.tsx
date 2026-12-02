@@ -12,7 +12,7 @@ function LabelCheck(ancho: number) {
   // Creamos un grupo para reunir todas las piezas
   const maquina = new THREE.Group();
 
-  // Creamos la estructura
+  // Creamos la esstructura
   const estructura = Estructura(ancho).clone();
 
   // Oscurecemos únicamente los paneles transparentes
@@ -44,8 +44,8 @@ function LabelCheck(ancho: number) {
 
   // Agregamos únicamente la carcasa de la máquina
   maquina.add(
-    Base(),
-    Gabinete(),
+    Base(ancho),
+    Gabinete(ancho),
     estructura,
     torre
   );

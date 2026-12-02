@@ -13,12 +13,10 @@ import Atornillado from './Piezas/Atornillador';
 
 
 // Función para construir la máquina Atornillador
-function Router(escala=1) {
+function Router(ancho: number) {
 
     // Creamos un grupo para reunir todas las piezas de la máquina
     const maquina = new THREE.Group();
-
-    maquina.scale.setScalar(escala)
 
     // Creamos el mecanismo de atornillado
     const mecanismo = Atornillado();
@@ -28,7 +26,7 @@ function Router(escala=1) {
 
     // Agregamos todas las piezas al grupo de la máquina
     // El orden importa porque el visor utiliza la primera pieza (Base)
-    maquina.add(Base(), Gabinete(), Estructura(), mecanismo, torre);
+    maquina.add(Base(ancho), Gabinete(ancho), Estructura(ancho), mecanismo, torre);
 
     // Definimos el estado inicial de la máquina
     let estado: EstadoMaquina = 'normal';
