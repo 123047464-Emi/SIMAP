@@ -201,17 +201,18 @@ function Estructura(ancho: number = ANCHO) {
 
     // Creamos el fondo opaco de la vitrina
     // Esto ayuda a darle profundidad al interior de la máquina
-    const fondoInterior = caja(
+    const VidrioTrasero = caja(
         ancho - 0.2,
         altoVidrio,
-        0.04,
-        '#dfe3e6',
+        0.02,
+        '#bfe3ef',
         0,
         centroVitrina,
-        -mitadFondo + 0.1
+        -mitadFondo + 0.3, 
+        vidrio
     );
 
-    estructura.add(fondoInterior);
+    estructura.add(VidrioTrasero);
 
 
     // Creamos las dos manijas negras de las puertas

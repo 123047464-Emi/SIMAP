@@ -14,6 +14,9 @@ import Banda from "../Maquinas/Piezas/conveyor";
 import LabelCheck from "../Maquinas/Labelcheck";
 import Jaula from "../Maquinas/Jaula";
 import EnsambleManual from "../Maquinas/EnsambleManual";
+import EnsambleManual2 from "../Maquinas/EnsambleManual2";
+import Retrabajo from "../Maquinas/Retrabajo";
+
 
 function VisorMaquina3D() {
   const contenedorRef = useRef<HTMLDivElement>(null);
@@ -151,17 +154,17 @@ function VisorMaquina3D() {
 
         //-----------------------------------------------------------------------------
   const AFT01=AFT();
-  AFT01.position.set(-20, 0, -3);
+  AFT01.position.set(-20.6, 0, -3);
 
   const AFT02=AFT();
-  AFT02.position.set(-22.4, 0, -3);
+  AFT02.position.set(-23, 0, -3);
 
   const AFT03=AFT();
-  AFT03.position.set(-20, 0, 4);
+  AFT03.position.set(-20.6, 0, 4);
   AFT03.rotation.y=Math.PI;
 
   const AFT04=AFT();
-  AFT04.position.set(-22.4, 0, 4);
+  AFT04.position.set(-23, 0, 4);
   AFT04.rotation.y=Math.PI;
 
     //----------------------------------------------------------
@@ -170,12 +173,12 @@ function VisorMaquina3D() {
 
     //--------------------------------------------------------------
   const Router1=Router(5);
-  Router1.position.set(-20,  0, 7.5);
+  Router1.position.set(-23,  0, 7.5);
   Router1.rotation.y=Math.PI/2;
 
     //-----------------------------------------------------
-  const banda1 = Banda(9,1);
-  banda1.position.set(-11,-1,-1);
+  const banda1 = Banda(4,1);
+  banda1.position.set(-9,-1,-1);
   const banda2 = Banda(6, -1);
   banda2.position.set(8,-1, 11.8);
   banda2.rotation.y=Math.PI/2
@@ -188,8 +191,8 @@ function VisorMaquina3D() {
   const banda6 = Banda(2, -1);
   banda6.position.set(8,-1, -0.32);
   banda6.rotation.y=Math.PI/2;
-  const banda7 = Banda(4, 1);
-  banda7.position.set(-18,-1, 0.5);
+  const banda7 = Banda(6, 1);
+  banda7.position.set(-18.9,-1, 0.5);
   banda7.rotation.y=Math.PI/2;
 
   //----------------------------|------------------------
@@ -205,12 +208,12 @@ function VisorMaquina3D() {
   labelCheck2.position.set(-13.6, 0, 14);
   labelCheck2.rotation.y=Math.PI;
   const banda8 = Banda(4, 1);
-  banda8.position.set(-20,-1, 10);
+  banda8.position.set(-23,-1, 12);
   banda8.rotation.y=Math.PI/2;
 
   //----------------------------------
   const jaula1=Jaula(7, 6,  6);
-  jaula1.position.set(-20.6, -1, 0.5)
+  jaula1.position.set(-21.2, -1, 0.5)
   jaula1.rotation.y=Math.PI/2;
 
   const jaula2=Jaula(5, 5,  6);
@@ -220,13 +223,21 @@ function VisorMaquina3D() {
   jaula3.position.set(-2.6, -1, 17.7)
 
   //----------------------------------
-  const ensambleManual1=EnsambleManual(5);
-  ensambleManual1.position.set(-16.55,0, 1.7)
+  const ensambleManual1=EnsambleManual(4.3);
+  ensambleManual1.position.set(-17.3,0, 1.7)
   ensambleManual1.rotation.y=Math.PI/2;
+
+  const ensamble2=EnsambleManual2(5.2);
+  ensamble2.position.set(-13.7, 0, -1.2)
+
+  //------------------------------------
+  const retrabajo1=Retrabajo();
+  retrabajo1.position.set(8, 0, 18);
+
 
     escena.add(GapFiller1,GapFiller2, GapFiller3, Assembly1, Atornillador1, Assembly2, 
       Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8,  AFT01, AFT02,AFT03, AFT04, Brazo3, Router1, 
-      banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1, jaula2, jaula3, BrazoR, ensambleManual1);
+      banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1, jaula2, jaula3, BrazoR, ensambleManual1, ensamble2, retrabajo1);
 
      // Reunimos las máquinas que tienen movimiento
     const maquinas3D: THREE.Group[] = [GapFiller1, GapFiller2, GapFiller3, Atornillador1, Atornillador2, Atornillador3,
