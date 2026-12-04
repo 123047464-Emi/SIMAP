@@ -1,29 +1,42 @@
-
 import * as THREE from 'three';
 
-import {ANCHO,FONDO,ALTO_VITRINA,Y_VITRINA,Y_TECHO,caja} from '../Piezas/Materiales'
+import {ANCHO,FONDO,ALTO_VITRINA,Y_VITRINA,caja} from '../Piezas/Materiales'
 
-// Función para crear la estructura de la vitrina superior
-function VitrinaRetrabajo(ancho: number = ANCHO) {
+
+// Función para crear la estructura de la vitrina de retrabajo
+
+function VitrinaRetrabajo(ancho: number = ANCHO, fondo: number = FONDO, alto: number = ALTO_VITRINA) {
+
 
     // Creamos un grupo para guardar todas las piezas de la estructura
+
     const estructura = new THREE.Group();
 
+
     // Calculamos las posiciones y medidas que vamos a utilizar
-    const centroVitrina = Y_VITRINA + ALTO_VITRINA / 2;
+
+    const techo = Y_VITRINA + alto;
+
+    const centroVitrina = Y_VITRINA + alto / 2;
+
     const mitadAncho = ancho / 2;
-    const mitadFondo = FONDO / 2;
+
+    const mitadFondo = fondo / 2;
+
 
     // Definimos el grosor y color de los perfiles
+
     const perfil = 0.12;
+
     const aluminio = '#e8eaec';
 
 
     // Creamos el piso interior de la vitrina
+
     const pisoInterior = caja(
         ancho - 0.1,
         0.04,
-        FONDO - 0.1,
+        fondo - 0.1,
         '#2b2f33',
         0,
         Y_VITRINA + 0.02,
@@ -34,13 +47,14 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
 
 
     // Creamos la tapa superior de la vitrina
+
     const tapaSuperior = caja(
         ancho,
         0.06,
-        FONDO,
+        fondo,
         aluminio,
         0,
-        Y_TECHO + 0.03,
+        techo + 0.03,
         0
     );
 
@@ -48,17 +62,22 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
 
 
     // Creamos los cuatro postes de las esquinas
+
     // Utilizamos dos ciclos para colocar uno en cada esquina
+
     for (const x of [-1, 1]) {
         for (const z of [-1, 1]) {
 
             const posicionX = x * (mitadAncho - perfil / 2);
+
             const posicionZ = z * (mitadFondo - perfil / 2);
 
+
             // Poste de aluminio
+
             const poste = caja(
                 perfil,
-                ALTO_VITRINA,
+                alto,
                 perfil,
                 aluminio,
                 posicionX,
@@ -68,23 +87,12 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
 
             estructura.add(poste);
 
-            // Franja negra del poste
-            const franjaFrontal = caja(
-                0.03,
-                ALTO_VITRINA,
-                0.01,
-                '#111214',
-                posicionX,
-                centroVitrina,
-                posicionZ + z * (perfil / 2 + 0.002)
-            );
-
-            estructura.add(franjaFrontal);
 
             // Segunda franja negra del poste
+
             const franjaLateral = caja(
                 0.01,
-                ALTO_VITRINA,
+                alto,
                 0.03,
                 '#111214',
                 posicionX + x * (perfil / 2 + 0.002),
@@ -93,14 +101,18 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
             );
 
             estructura.add(franjaLateral);
+
         }
     }
 
 
     // Creamos las barras superiores e inferiores de la vitrina
-    for (const posicionY of [Y_VITRINA + 0.08, Y_TECHO - 0.08]) {
+
+    for (const posicionY of [Y_VITRINA + 0.08, techo - 0.08]) {
+
 
         // Barras del frente y de la parte trasera
+
         for (const z of [-1, 1]) {
 
             const barra = caja(
@@ -114,15 +126,18 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
             );
 
             estructura.add(barra);
+
         }
 
+
         // Barras de los costados
+
         for (const x of [-1, 1]) {
 
             const barra = caja(
                 perfil,
                 0.1,
-                FONDO,
+                fondo,
                 aluminio,
                 x * (mitadAncho - perfil / 2),
                 posicionY,
@@ -130,37 +145,28 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
             );
 
             estructura.add(barra);
+
         }
     }
 
 
-    // Creamos los vidrios de las puertas y los costados
+    // Creamos los vidrios de los costados
+
     // La opacidad permite que podamos ver el interior de la máquina
+
     const vidrio = { opacidad: 0.16 };
 
-    const altoVidrio = ALTO_VITRINA - 0.3;
+    const altoVidrio = alto - 0.3;
+
 
     for (const x of [-1, 1]) {
 
-        // Vidrios de las dos puertas frontales
-        const puerta = caja(
-            mitadAncho - 0.22,
-            altoVidrio,
-            0.02,
-            '#bfe3ef',
-            x * (mitadAncho / 2 + 0.03),
-            centroVitrina,
-            mitadFondo - 0.03,
-            vidrio
-        );
-
-        estructura.add(puerta);
-
         // Vidrios de los costados
+
         const vidrioLateral = caja(
             0.02,
             altoVidrio,
-            FONDO - 0.3,
+            fondo - 0.3,
             '#bfe3ef',
             x * (mitadAncho - 0.03),
             centroVitrina,
@@ -169,11 +175,14 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
         );
 
         estructura.add(vidrioLateral);
+
     }
 
 
     // Creamos el fondo opaco de la vitrina
+
     // Esto ayuda a darle profundidad al interior de la máquina
+
     const VidrioTrasero = caja(
         ancho - 0.2,
         altoVidrio,
@@ -181,21 +190,21 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
         '#bfe3ef',
         0,
         centroVitrina,
-        -mitadFondo + 0.3, 
+        -mitadFondo + 0.3,
         vidrio
     );
 
     estructura.add(VidrioTrasero);
 
-
     // Creamos la iluminación interior de la vitrina
+
     const luzInterior = caja(
         ancho - 0.5,
         0.03,
         0.25,
         '#ffffff',
         0,
-        Y_TECHO - 0.06,
+        techo - 0.06,
         0,
         {
             emisivo: '#ffffff'
@@ -206,7 +215,9 @@ function VitrinaRetrabajo(ancho: number = ANCHO) {
 
 
     // Regresamos el grupo con todas las piezas de la estructura
+
     return estructura;
+
 }
 
 export default VitrinaRetrabajo;
