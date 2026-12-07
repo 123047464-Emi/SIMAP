@@ -32,7 +32,7 @@ function crearTexturaMalla() {
 
 // Función para crear una cerca de seguridad con malla y panel cerrado
 // Recibe el ancho, el fondo y el alto de la cerca
-function Cerca(ancho = 4, fondo = 3, alto = 2.2) { //ancho= 4, fondo = 3, alto = 2.2
+function Jaula(ancho = 4, fondo = 3, alto = 2.2) { //ancho= 4, fondo = 3, alto = 2.2
 
     // Creamos un grupo para guardar todas las piezas de la cerca
     const cerca = new THREE.Group();
@@ -129,4 +129,4 @@ function Cerca(ancho = 4, fondo = 3, alto = 2.2) { //ancho= 4, fondo = 3, alto =
     return cerca;
 }
 
-export default Cerca;
+export default Jaula;

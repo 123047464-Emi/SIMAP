@@ -19,8 +19,7 @@ function AFT(ancho: number = ANCHO){
     //Creamos la base 2
     const base2=Gabinete(ancho);
     base2.position.y=1.1;
-    //MaquinaAFT.add(base2);
-    base1.add(base2);
+    MaquinaAFT.add(base2);
 
     //Creamos base 3
     const base3=Gabinete(ancho);
@@ -40,6 +39,14 @@ function AFT(ancho: number = ANCHO){
     MaquinaAFT.add(base5);
 
     let estado: EstadoMaquina = 'normal';
+
+    // Función para cambiar el estado de la máquina
+    MaquinaAFT.userData.fijarEstado = (nuevoEstado: EstadoMaquina) => {
+
+        // Actualizamos el estado actual
+        estado = nuevoEstado;
+
+    };
 
      // Recibe el tiempo transcurrido en segundos
     MaquinaAFT.userData.actualizar = (tiempoActual: number) => {

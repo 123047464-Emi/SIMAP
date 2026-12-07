@@ -1,4 +1,4 @@
-import { OrbitControls } from "three/examples/jsm/Addons.js";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { useRef, useEffect } from "react";
 import * as THREE from "three";
 import './VisorMaquina3D.css';
@@ -6,6 +6,7 @@ import GapFiller from "../Maquinas/GapFiller";
 import Atornillador from "../Maquinas/Atornillador";
 import Assembly from "../Maquinas/Assembly";
 //import Retrabajo from "../Maquinas/Retrabajo";
+import { vaciarCache } from "../Maquinas/Piezas/Materiales";
 //import RobotGigante from "../Maquinas/Robot";
 import AFT from "../Maquinas/AFT";
 import BrazoRobot from "../Maquinas/Piezas/BrazoRobot";
@@ -16,7 +17,7 @@ import Jaula from "../Maquinas/Jaula";
 import EnsambleManual from "../Maquinas/EnsambleManual";
 import EnsambleManual2 from "../Maquinas/EnsambleManual2";
 import Retrabajo from "../Maquinas/Retrabajo";
-
+import YJLink from "../Maquinas/YJLink";
 
 function VisorMaquina3D() {
   const contenedorRef = useRef<HTMLDivElement>(null);
@@ -24,12 +25,19 @@ function VisorMaquina3D() {
   useEffect(() => {
     if (!contenedorRef.current) return;
 
+    // Guardamos el contenedor para usarlo también en la limpieza
+    const contenedor = contenedorRef.current;
+
+    // Medidas del visor, tomadas del contenedor para que la imagen no se deforme
+    const ancho = contenedor.clientWidth || 1450;
+    const alto = contenedor.clientHeight || 600;
+
     // Escena
     const escena = new THREE.Scene();
     escena.background = new THREE.Color("#ffffff");
 
     // Cámara
-    const camara = new THREE.PerspectiveCamera(45, 600 / 400, 0.1, 1000);
+    const camara = new THREE.PerspectiveCamera(45, ancho / alto, 0.1, 1000);
 
     camara.position.set(10, 8, 12);
     camara.lookAt(0, 0, 0);
@@ -39,10 +47,26 @@ function VisorMaquina3D() {
       antialias: true,
     });
 
-    renderer.setSize(1450, 600);
+    // Limitamos la resolución a 2 para no gastar de más en pantallas muy densas
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(ancho, alto);
 
     // Evita acumular lienzos si el efecto vuelve a ejecutarse.
-    contenedorRef.current.replaceChildren(renderer.domElement);
+    contenedor.replaceChildren(renderer.domElement);
+
+    // Ajustamos el visor cuando cambia el tamaño del contenedor
+    const observador = new ResizeObserver(() => {
+      const nuevoAncho = contenedor.clientWidth;
+      const nuevoAlto = contenedor.clientHeight;
+
+      if (nuevoAncho === 0 || nuevoAlto === 0) return;
+
+      camara.aspect = nuevoAncho / nuevoAlto;
+      camara.updateProjectionMatrix();
+      renderer.setSize(nuevoAncho, nuevoAlto);
+    });
+
+    observador.observe(contenedor);
 
   //Controlador de la camara
   const controlador = new OrbitControls(camara,  renderer.domElement);
@@ -123,49 +147,29 @@ function VisorMaquina3D() {
   AFT1.position.set(-7, 0, 9.5);
   AFT1.rotation.y=Math.PI/2;
 
-  const AFT2=AFT();
-  AFT2.position.set(-7, 0, 11.9);
-  AFT2.rotation.y=Math.PI/2;
 
   const AFT3=AFT();
   AFT3.position.set(-1, 0, 9.5);
   AFT3.rotation.y=-Math.PI/2;
 
-  const AFT4=AFT();
-  AFT4.position.set(-1, 0, 11.9);
-  AFT4.rotation.y=-Math.PI/2;
 
     //----------------------------------------------------------
   const AFT5=AFT();
   AFT5.position.set(-5.5, 0, 16.5);
   AFT5.rotation.y=Math.PI/2;
 
-  const AFT6=AFT();
-  AFT6.position.set(-5.5, 0, 18.9);
-  AFT6.rotation.y=Math.PI/2;
-
   const AFT7=AFT();
   AFT7.position.set(0.5, 0, 16.5);
   AFT7.rotation.y=-Math.PI/2;
-
-  const AFT8=AFT();
-  AFT8.position.set(0.5, 0, 18.9);
-  AFT8.rotation.y=-Math.PI/2;
 
         //-----------------------------------------------------------------------------
   const AFT01=AFT();
   AFT01.position.set(-20.6, 0, -3);
 
-  const AFT02=AFT();
-  AFT02.position.set(-23, 0, -3);
-
   const AFT03=AFT();
   AFT03.position.set(-20.6, 0, 4);
   AFT03.rotation.y=Math.PI;
 
-  const AFT04=AFT();
-  AFT04.position.set(-23, 0, 4);
-  AFT04.rotation.y=Math.PI;
 
     //----------------------------------------------------------
   const Brazo3=BrazoRobot(3);
@@ -191,9 +195,7 @@ function VisorMaquina3D() {
   const banda6 = Banda(2, -1);
   banda6.position.set(8,-1, -0.32);
   banda6.rotation.y=Math.PI/2;
-  const banda7 = Banda(6, 1);
-  banda7.position.set(-18.9,-1, 0.5);
-  banda7.rotation.y=Math.PI/2;
+
 
   //----------------------------|------------------------
   const labelCheck = LabelCheck(4);
@@ -207,9 +209,6 @@ function VisorMaquina3D() {
   const labelCheck2 = LabelCheck(4);
   labelCheck2.position.set(-13.6, 0, 14);
   labelCheck2.rotation.y=Math.PI;
-  const banda8 = Banda(4, 1);
-  banda8.position.set(-23,-1, 12);
-  banda8.rotation.y=Math.PI/2;
 
   //----------------------------------
   const jaula1=Jaula(7, 6,  6);
@@ -234,14 +233,74 @@ function VisorMaquina3D() {
   const retrabajo1=Retrabajo();
   retrabajo1.position.set(8, 0, 18);
 
+  //----------------------------------------
+  const yjlink = YJLink();
+  yjlink.position.set(-23, 0, 14);
+  yjlink.rotation.y=Math.PI/2;
+
 
     escena.add(GapFiller1,GapFiller2, GapFiller3, Assembly1, Atornillador1, Assembly2, 
-      Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1, AFT2,AFT3, AFT4, AFT5, AFT6, AFT7, AFT8,  AFT01, AFT02,AFT03, AFT04, Brazo3, Router1, 
-      banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1, jaula2, jaula3, BrazoR, ensambleManual1, ensamble2, retrabajo1);
+      Atornillador2, Assembly3, Atornillador3, RobotBrazo, RobotBrazo2, AFT1,AFT3, AFT5, AFT7,  AFT01, AFT03, Brazo3, Router1, 
+      banda1, banda2, banda3, banda4, banda5, banda6,  labelCheck, labelCheck1, labelCheck2, jaula1, jaula2, jaula3, BrazoR, ensambleManual1, ensamble2, retrabajo1, yjlink);
 
      // Reunimos las máquinas que tienen movimiento
     const maquinas3D: THREE.Group[] = [GapFiller1, GapFiller2, GapFiller3, Atornillador1, Atornillador2, Atornillador3,
-      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1, banda2, banda3, banda4, banda5, banda6, banda7, banda8, labelCheck, labelCheck1, labelCheck2, jaula1,  jaula2, jaula3, BrazoR, ensambleManual1];
+      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2,  Brazo3, Router1, banda1, banda2, banda3, banda4, banda5, banda6,  labelCheck, labelCheck1, labelCheck2, jaula1,  jaula2, jaula3, BrazoR, ensambleManual1, retrabajo1, yjlink];
+
+
+    //Nombramos las maquinas que se pueden seleccionar
+    const seleccionables: THREE.Group[] = [GapFiller1, GapFiller2, GapFiller3, Atornillador1, Atornillador2, Atornillador3,
+      Assembly1, Assembly2, Assembly3, RobotBrazo, RobotBrazo2, Brazo3, BrazoR, AFT1, AFT3, AFT5, AFT7, AFT01, AFT03,
+      Router1, labelCheck, labelCheck1, labelCheck2, ensambleManual1, ensamble2, retrabajo1]; 
+
+    // Nombre de cada máquina, en el mismo orden que la lista de arriba
+    const nombres: string[] = ['Gap Filler 1', 'Gap Filler 2', 'Gap Filler 3', 'Atornillador 1', 'Atornillador 2', 'Atornillador 3',
+      'Assembly 1', 'Assembly 2', 'Assembly 3', 'Brazo robótico 1', 'Brazo robótico 2', 'Brazo robótico 3', 'Brazo robótico 4',
+      'AFT 1', 'AFT 2', 'AFT 3', 'AFT 4', 'AFT 5', 'AFT 6', 'Router', 'Label Check 1', 'Label Check 2', 'Label Check 3',
+      'Ensamble manual 1', 'Ensamble manual 2', 'Retrabajo'];
+
+    // Guardamos el nombre dentro de cada máquina
+    seleccionables.forEach((maquina, i) => {
+      maquina.userData.nombre = nombres[i];
+    });
+
+    //Animacion que sale al tocar la maquina
+    const rayo = new THREE.Raycaster();
+    const puntero = new THREE.Vector2();
+
+    const buscarMaquina=(evento: MouseEvent) =>{
+      const zona = renderer.domElement.getBoundingClientRect(); //Obtiene la posicion y tamaño del objeto
+
+      //Convertimos la posicion del cursor a coordenadas de -1 a 1
+      puntero.x= ((evento.clientX -zona.left) / zona.width) * 2 - 1;
+      puntero.y=-((evento.clientY - zona.top) / zona.height) * 2 + 1;
+      rayo.setFromCamera(puntero, camara);
+
+      //Revisamos con que pieza choca el puntero
+      const clic = rayo.intersectObjects(seleccionables, true);
+
+      if (clic.length === 0) return null;
+
+      //Subimos desde la pieza tocada hasta llegar a la maquina completa
+      let objeto: THREE.Object3D | null = clic[0].object;
+
+      while (objeto && ! objeto.userData.nombre){
+        objeto=objeto.parent;
+      }
+
+      return objeto;
+
+    };
+
+    //Al hacer clic mostramos en la consola que maquina se toco
+    const alHacerClic = (evento:MouseEvent)=>{
+      const maquina = buscarMaquina(evento);
+
+      console.log(maquina ? maquina.userData.nombre : 'Ninguna máquina');
+
+    };
+
+    renderer.domElement.addEventListener('click', alHacerClic);
 
     // Guardamos el momento en que inicia la animación
     const inicio = performance.now();
@@ -269,14 +328,34 @@ function VisorMaquina3D() {
     // Limpieza
     return () => {
       cancelAnimationFrame(animationId);
-      controlador.disconnect();
+      observador.disconnect();
+      controlador.dispose();
+
+      renderer.domElement.removeEventListener('click', alHacerClic);
+
+      // Liberamos de la memoria las geometrías, materiales y texturas de la escena
+      escena.traverse((objeto) => {
+        if (objeto instanceof THREE.Mesh) {
+          objeto.geometry.dispose();
+
+          const materiales = Array.isArray(objeto.material)
+            ? objeto.material
+            : [objeto.material];
+
+          materiales.forEach((material) => {
+            material.map?.dispose();
+            material.dispose();
+          });
+        }
+      });
+
+      // Liberamos lo que guarda Materiales.tsx para reutilizar
+      vaciarCache();
+
       renderer.dispose();
 
-      if (
-        contenedorRef.current &&
-        contenedorRef.current.contains(renderer.domElement)
-      ) {
-        contenedorRef.current.removeChild(renderer.domElement);
+      if (contenedor.contains(renderer.domElement)) {
+        contenedor.removeChild(renderer.domElement);
       }
     };
   }, []);

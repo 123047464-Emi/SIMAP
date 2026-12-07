@@ -10,7 +10,7 @@ function Boton (){
 
     //Creamos el soporte negro del boton
     const soporte = new THREE.Mesh(
-        new THREE.CylinderGeometry( 0.055, 0.055, 0.035, 0.032) , new THREE.MeshStandardMaterial({
+        new THREE.CylinderGeometry( 0.055, 0.055, 0.035, 32) , new THREE.MeshStandardMaterial({
             color: '#222222', metalness:  0.4, roughness: 0.4
         })
     );
@@ -24,7 +24,7 @@ function Boton (){
         color: '#e00000', metalness: 0.3, roughness: 0.2})
     ); 
 
-    soporte.rotation.x=Math.PI/2;
+    botonRojo.rotation.x=Math.PI/2;
     botonRojo.position.set(0, 0, 0.075);
     boton.add(botonRojo);
 

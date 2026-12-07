@@ -58,7 +58,8 @@ function TorreLuz() {
             altura,
             0,
             {
-                emisivo: colorEncendido
+                emisivo: colorEncendido,
+                unico: true // Cada lámpara cambia su material, por eso no se comparte
             }
         );
 
@@ -76,6 +77,12 @@ function TorreLuz() {
         colorEncendido: string,
         colorApagado: string
     ) {
+
+        // Si la lámpara ya está en ese estado no hacemos nada
+        // Así evitamos recalcular colores en cada cuadro de la animación
+        if (lampara.userData.encendida === encendida) return;
+
+        lampara.userData.encendida = encendida;
 
         // Obtenemos el material de la lámpara para poder modificarlo
         const material = lampara.material as THREE.MeshStandardMaterial;

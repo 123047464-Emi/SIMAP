@@ -40,6 +40,7 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
 
     //Base fija del robot
     const plataforma=cilindro(0.3,0.3, 1, gris, 0, 0.05, 0, {metalness:0.6});
+    //Revisar: el radio inferior es -1 (negativo), se dejó igual para no cambiar el aspecto del robot
     const base=cilindro(0.22,-1,0.2, negro, 0,0.2,0);
 
     robot.add(plataforma,base);

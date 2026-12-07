@@ -5,6 +5,7 @@ import GabineteR from './Piezas/GabineteR';
 import GabineteControl from '../Maquinas/Piezas/GabineteControl';
 import Boton from './Piezas/BotonEmergencia';
 import EstructuraMetalica from './Piezas/EstructuraMetalica';
+import Botonera from './Piezas/Botonera';
 
 function Retrabajo(){
 
@@ -32,7 +33,17 @@ function Retrabajo(){
     const metal= EstructuraMetalica(1.9, 1.9, 2.5);
     metal.position.set(0.25, 0.9, -2)
 
-    retrabajo.add(vitrina1, gabinete, vitrina, controlGabinete, emergenciaBoton, gabinete2, metal)
+    //Actualizamos la torre de luz
+    retrabajo.userData.actualizar=(tiempoActual: number)=>{
+        controlGabinete.userData.actualizar(tiempoActual);
+    }
+
+    //Agregamos botonera a la maquina
+    const botoncitos=Botonera(3);
+    botoncitos.position.set(-0.8, 1, -2);
+    botoncitos.rotation.y=-Math.PI/2
+
+    retrabajo.add(vitrina1, gabinete, vitrina, controlGabinete, emergenciaBoton, gabinete2, metal, botoncitos)
     //Agrgamos rueditas a la vitrina
 
     return retrabajo;
