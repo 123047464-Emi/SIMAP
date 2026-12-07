@@ -36,7 +36,7 @@ function YJLink() {
     // La torre original calcula su altura desde Y_TECHO (el techo de las vitrinas)
     // Esta máquina es más baja, por eso compensamos la diferencia
     // 0.04 es el grosor de la tapa y 0.06 el que ya considera la torre
-    torre.position.set(0.2, (Y_PISO + ALTO_YJ + 0.04) - (Y_TECHO + 0.06), -0.1);
+    torre.position.set(0.9, (Y_PISO + ALTO_YJ + 0.04) - (Y_TECHO + 0.06), 0);
 
 
     // Agregamos todas las piezas al grupo de la máquina

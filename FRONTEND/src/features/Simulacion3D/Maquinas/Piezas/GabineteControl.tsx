@@ -1,13 +1,12 @@
 import * as THREE from 'three';
 import {caja, etiqueta} from './Materiales'
 import BotonNegro from './BotonNegro';
-import TorreLuz, { type EstadoMaquina } from './TorreLuz';
+
 
 function GabineteControl(alto: number, ancho: number, fondo:number){
     //Creamos el grupo para unir las piezas
     const Gabinete = new THREE.Group();
 
-    const Torre=TorreLuz();
     const centroY= alto / 2; 
 
     const mitadAncho= ancho/2;
@@ -48,17 +47,7 @@ function GabineteControl(alto: number, ancho: number, fondo:number){
     const botoncito= BotonNegro();
     botoncito.position.set(mitadAncho - 1.9, centroY - 0.3, mitadFondo + 0.0275);
 
-    //Definimos posicion de la torre 
-    Torre.position.set(1,-1.4,-2)
-    //definimos estado de la torre
-    let estado: EstadoMaquina= 'normal';
-    
-    Gabinete.userData.actualizar = (tiempoActual: number)=>{
-        //Actualizamo la torre
-        Torre.userData.actualizar(estado, tiempoActual);
-    }
-
-    Gabinete.add(Main, botoncito, Torre)
+    Gabinete.add(Main, botoncito)
 
     return Gabinete;
 

@@ -15,7 +15,7 @@ function Botonera(escala=1){
     const crema = '#e6e3d8';
     const cremaOscuro = '#d6d3c8';
     const gris = '#8f969c';
-    const negro = '#1b1d1f';
+    const blanco = '#ffffff';
     const rojo = '#d71f1f';
     const verde = '#1fa03a';
     const amarillo = '#e6c300';
@@ -35,9 +35,9 @@ function Botonera(escala=1){
 
     //Creamos los botones pequeños
     const botonesPequenos=[
-        {color: rojo, x: -0.08},
-        {color: verde, x: 0.1},
-        {color: negro, x: 0.01}
+        {color: verde, x: -0.08},
+        {color: blanco, x: 0.1},
+        {color: rojo, x: 0.01}
     ];
 
     for (const datos of botonesPequenos){
@@ -47,7 +47,7 @@ function Botonera(escala=1){
 
     //Creamos el boton grande negro con su anillo
     const anillo= cilindro(0.075, 0.075, 0.01, gris, -0.2, 0.015, 0, {metalness: 0.6});
-    const perilla= cilindro(0.06, 0.06, 0.045, negro, -0.2, 0.035, 0, {rugosidad: 0.3});
+    const perilla= cilindro(0.06, 0.06, 0.045, rojo, -0.2, 0.035, 0, {rugosidad: 0.3});
     panel.add(anillo, perilla);
 
     //Creamos la etiqueta amarilla
