@@ -308,15 +308,53 @@ function VisorMaquina3D() {
 
     };
 
-    //Al hacer clic mostramos en la consola que maquina se toco
-    const alHacerClic = (evento:MouseEvent)=>{
-      const maquina = buscarMaquina(evento);
-
-      console.log(maquina ? maquina.userData.nombre : 'Ninguna máquina');
-
+    // Posición a la que se mueve la cámara, y la vista que tenía antes de acercarse
+    let enfoque: { posicion: THREE.Vector3; objetivo: THREE.Vector3 } | null = null;
+    let vistaGeneral: { posicion: THREE.Vector3; objetivo: THREE.Vector3 } | null = null;
+    let inicioClic: { x: number; y: number } | null = null;
+    // Acerca la cámara al frente de una máquina
+    const enfocar = (maquina: THREE.Object3D) => {
+      const limites = new THREE.Box3().setFromObject(maquina);
+      const centro = limites.getCenter(new THREE.Vector3());
+      const radio = limites.getBoundingSphere(new THREE.Sphere()).radius;
+      // Calculamos qué tan lejos poner la cámara para que la máquina quepa completa
+      const fovVertical = THREE.MathUtils.degToRad(camara.fov);
+      const fovHorizontal = 2 * Math.atan(Math.tan(fovVertical / 2) * camara.aspect);
+      const distancia = (radio / Math.sin(Math.min(fovVertical, fovHorizontal) / 2)) * 1.05;
+      // El frente de la máquina es su lado +z, tomando en cuenta hacia dónde está girada
+      const frente = new THREE.Vector3(0, 0, 1).applyQuaternion(maquina.getWorldQuaternion(new THREE.Quaternion()));
+      frente.y = 0;
+      frente.normalize();
+      // Cámara de frente, con una pequeña inclinación desde arriba
+      const elevacion = THREE.MathUtils.degToRad(10);
+      const direccion = frente.multiplyScalar(Math.cos(elevacion)).add(new THREE.Vector3(0, Math.sin(elevacion), 0));
+      enfoque = { posicion: centro.clone().add(direccion.multiplyScalar(distancia)), objetivo: centro };
     };
-
-    renderer.domElement.addEventListener('click', alHacerClic);
+    // Guardamos dónde se presionó el mouse, para distinguir un clic de un arrastre
+    const alPresionar = (evento: PointerEvent) => {
+      inicioClic = { x: evento.clientX, y: evento.clientY };
+      // Si el usuario toma la cámara, dejamos de moverla automáticamente
+      enfoque = null;
+    };
+    // Al soltar, si el mouse casi no se movió, fue un clic
+    const alSoltar = (evento: PointerEvent) => {
+      if (!inicioClic) return;
+      const movio = Math.hypot(evento.clientX - inicioClic.x, evento.clientY - inicioClic.y) > 5;
+      inicioClic = null;
+      if (movio) return;
+      const maquina = buscarMaquina(evento);
+      if (maquina) {
+        // Guardamos la vista general solo la primera vez, para poder regresar a ella
+        if (!vistaGeneral) vistaGeneral = { posicion: camara.position.clone(), objetivo: controlador.target.clone() };
+        enfocar(maquina);
+      } else if (vistaGeneral) {
+        // Clic en el vacío: regresamos a la vista general
+        enfoque = vistaGeneral;
+        vistaGeneral = null;
+      }
+    };
+    renderer.domElement.addEventListener('pointerdown', alPresionar);
+    renderer.domElement.addEventListener('pointerup', alSoltar);
 
     // Guardamos el momento en que inicia la animación
     const inicio = performance.now();
@@ -334,6 +372,13 @@ function VisorMaquina3D() {
       // Si una máquina no tiene actualizar(), se salta sin error
       maquinas3D.forEach((maquina) => maquina.userData.actualizar?.(tiempo));
 
+            // Movemos la cámara poco a poco hacia la máquina (o de regreso a la vista general)
+      if (enfoque) {
+        camara.position.lerp(enfoque.posicion, 0.08);
+        controlador.target.lerp(enfoque.objetivo, 0.08);
+        if (camara.position.distanceTo(enfoque.posicion) < 0.02) enfoque = null;
+      }
+
       controlador.update();
 
       renderer.render(escena, camara);
@@ -347,7 +392,8 @@ function VisorMaquina3D() {
       observador.disconnect();
       controlador.dispose();
 
-      renderer.domElement.removeEventListener('click', alHacerClic);
+      renderer.domElement.removeEventListener('pointerdown', alPresionar);
+      renderer.domElement.removeEventListener('pointerup', alSoltar);
 
       // Liberamos de la memoria las geometrías, materiales y texturas de la escena
       escena.traverse((objeto) => {
