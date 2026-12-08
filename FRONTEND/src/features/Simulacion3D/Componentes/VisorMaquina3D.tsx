@@ -14,10 +14,12 @@ import Router from "../Maquinas/Router";
 import Banda from "../Maquinas/Piezas/conveyor";
 import LabelCheck from "../Maquinas/Labelcheck";
 import Jaula from "../Maquinas/Jaula";
-import EnsambleManual from "../Maquinas/EnsambleManual";
+//import EnsambleManual from "../Maquinas/EnsambleManual";
 import EnsambleManual2 from "../Maquinas/EnsambleManual2";
 import Retrabajo from "../Maquinas/Retrabajo";
 import YJLink from "../Maquinas/YJLink";
+import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import CrearEtiqueta from "./CrearEtiqueta";
 
 function VisorMaquina3D() {
   const contenedorRef = useRef<HTMLDivElement>(null);
@@ -27,6 +29,33 @@ function VisorMaquina3D() {
 
     // Guardamos el contenedor para usarlo también en la limpieza
     const contenedor = contenedorRef.current;
+
+    const socket = new WebSocket(
+      "ws://pogo-dosage-erasable.ngrok-free.dev/ws"
+    );
+
+    socket.onopen = () => {
+      console.log("Conectado al WebSocket");
+    };
+
+    const diccionario={ 
+      G_Variable2 : 'Resultado OK/NOK',
+      G_Variable3 : 'Tiempo Atornillado',  
+      G_Variable6: 'Torque Objetivo'
+    }
+
+    socket.onmessage = (evento) => {
+      console.log(" Mensaje recibido:");
+      console.log(evento.data);
+    };
+
+    socket.onerror = (error) => {
+      console.error(" Error WebSocket", error);
+    };
+
+    socket.onclose = () => {
+      console.log("🔌 Conexión cerrada");
+    };
 
     // Medidas del visor, tomadas del contenedor para que la imagen no se deforme
     const ancho = contenedor.clientWidth || 1450;
@@ -47,12 +76,24 @@ function VisorMaquina3D() {
       antialias: true,
     });
 
+    //Creamos el renderizador
+    const labelRenderizador= new CSS2DRenderer(); //Encargado de dibujar html dentro de three.js
+    //Agregamos el tamaño para que sea igual al de las maquinas
+    labelRenderizador.setSize(ancho, alto);
+    //Hacemos que se muestre justo arriba de las maquinas
+    labelRenderizador.domElement.style.position = 'absolute';
+    //Alineamos la etiqueta
+    labelRenderizador.domElement.style.top= '0';
+    //Evitamos que las etiquetas bloquen funciones como zoom, click, orbit, etc
+    labelRenderizador.domElement.style.pointerEvents= 'none';
+
+
     // Limitamos la resolución a 2 para no gastar de más en pantallas muy densas
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(ancho, alto);
 
     // Evita acumular lienzos si el efecto vuelve a ejecutarse.
-    contenedor.replaceChildren(renderer.domElement);
+    contenedor.replaceChildren(renderer.domElement, labelRenderizador.domElement);
 
     // Ajustamos el visor cuando cambia el tamaño del contenedor
     const observador = new ResizeObserver(() => {
@@ -64,6 +105,7 @@ function VisorMaquina3D() {
       camara.aspect = nuevoAncho / nuevoAlto;
       camara.updateProjectionMatrix();
       renderer.setSize(nuevoAncho, nuevoAlto);
+      labelRenderizador.setSize(nuevoAncho, nuevoAlto); //redimenciona el tamaño de la etiqueta
     });
 
     observador.observe(contenedor);
@@ -93,6 +135,7 @@ function VisorMaquina3D() {
 
     // Creamos la Gap Filler
   const GapFiller1 = GapFiller();
+
     //Creamos la GapFiller 2
   const GapFiller2 = GapFiller();
     //Creamos a GapFiller 3
@@ -102,6 +145,14 @@ function VisorMaquina3D() {
 
     //Creamos atornilladores
   const Atornillador1=Atornillador(2.4);
+  //Agregamos su etiqueta
+  const divetiqueta = CrearEtiqueta('Atornillador1', 'normal' );
+  Atornillador1.add(divetiqueta.etiqueta);
+  divetiqueta.etiqueta.position.set(0,-0.5,0)
+  divetiqueta.actualizarEstado('alerta');
+  divetiqueta.actualizarLectura('Temperatura', 60);
+  
+  //-----------------------------------
   const Atornillador2=Atornillador(3);
   const Atornillador3=Atornillador(3);
 
@@ -212,16 +263,16 @@ function VisorMaquina3D() {
 
 
   //----------------------------|------------------------
-  const labelCheck = LabelCheck(4);
-  labelCheck.position.set(-9.3, 0, 14);
+  const labelCheck = LabelCheck(3.5);
+  labelCheck.position.set(-10.3, 0, 14);
   labelCheck.rotation.y=Math.PI;
 
-  const labelCheck1 = LabelCheck(4);
-  labelCheck1.position.set(-11.6, 0, 14);
+  const labelCheck1 = LabelCheck(3.5);
+  labelCheck1.position.set(-13.9, 0, 14);
   labelCheck1.rotation.y=Math.PI;
 
-  const labelCheck2 = LabelCheck(4);
-  labelCheck2.position.set(-13.6, 0, 14);
+  const labelCheck2 = LabelCheck(3.5);
+  labelCheck2.position.set(-17.5, 0, 14);
   labelCheck2.rotation.y=Math.PI;
 
   //----------------------------------
@@ -382,12 +433,14 @@ function VisorMaquina3D() {
       controlador.update();
 
       renderer.render(escena, camara);
+      labelRenderizador.render(escena, camara);
     };
     
     animate();
 
     // Limpieza
     return () => {
+      socket.close()
       cancelAnimationFrame(animationId);
       observador.disconnect();
       controlador.dispose();
@@ -395,7 +448,8 @@ function VisorMaquina3D() {
       renderer.domElement.removeEventListener('pointerdown', alPresionar);
       renderer.domElement.removeEventListener('pointerup', alSoltar);
 
-      // Liberamos de la memoria las geometrías, materiales y texturas de la escena
+      // Liberamos de la memoria las g
+      // eometrías, materiales y texturas de la escena
       escena.traverse((objeto) => {
         if (objeto instanceof THREE.Mesh) {
           objeto.geometry.dispose();

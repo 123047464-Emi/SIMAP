@@ -5,6 +5,7 @@ import LeyendaEstado from "../Componentes/Leyendas/LeyendaEstado";
 import { IoSettingsSharp } from "react-icons/io5";
 import { CiCircleCheck } from "react-icons/ci";
 import { GiAlarmClock } from "react-icons/gi";
+import EtiquetaMaquina from "../features/Simulacion3D/Componentes/EtiquetasMaquinas";
 
 function LineaProduccion(){
     return(
@@ -15,6 +16,15 @@ function LineaProduccion(){
                 <Cards titulo='En funcionamiento' valor={9} color= "#19c70c" icono={<CiCircleCheck />} />
                 <Cards titulo="Con alarma" valor={0} color= "#ffd426" icono={<GiAlarmClock />}/>
                 <Cards titulo="Crítico" valor={0} color= "#a40202" icono={<GiAlarmClock />}/>
+            </div>
+            <div>
+                <EtiquetaMaquina
+                nombre='Gap Filler'
+                variable="Presión"
+                valor={125}
+                unidad="kPa"
+                estado='alerta'
+                />
             </div>
             <div>
                 <VisorMaquina3D/>
