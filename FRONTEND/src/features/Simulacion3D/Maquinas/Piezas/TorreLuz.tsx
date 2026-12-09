@@ -7,27 +7,17 @@ import {
     cilindro
 } from '../Piezas/Materiales';
 
-
 // Estados que puede tener la máquina
-// GapFiller.tsx también utiliza este tipo
 export type EstadoMaquina = 'normal' | 'advertencia' | 'falla';
 
-
-// Función para crear la torre de luz que indica el estado de la máquina
 function TorreLuz() {
 
-    // Creamos un grupo para guardar todas las piezas de la torre
     const torre = new THREE.Group();
 
-    // Calculamos la altura donde comienza la torre
-    // 0.06 es el grosor de la tapa superior de la vitrina
     const alturaTorre = Y_TECHO + 0.06;
 
-    // Colocamos toda la torre en una esquina de la tapa superior
     torre.position.set(ANCHO / 2 - 0.3, 0, -0.3);
 
-
-    // Creamos el soporte metálico de la torre
     const soporte = cilindro(
         0.04,
         0.04,
@@ -43,12 +33,13 @@ function TorreLuz() {
 
     torre.add(soporte);
 
+    // Crear cada lámpara
+    function crearLampara(
+        colorEncendido: string,
+        colorApagado: string,
+        altura: number
+    ) {
 
-    // Función para crear cada lámpara de la torre
-    // Recibe el color encendido, el color apagado y su altura
-    function crearLampara(colorEncendido: string, colorApagado: string, altura: number) {
-
-        // Usamos el color encendido como emisivo para que la lámpara brille
         const lampara = cilindro(
             0.07,
             0.07,
@@ -59,18 +50,21 @@ function TorreLuz() {
             0,
             {
                 emisivo: colorEncendido,
-                unico: true // Cada lámpara cambia su material, por eso no se comparte
+                unico: true
             }
         );
 
-        // Comenzamos con la lámpara apagada
-        fijarLampara(lampara, false, colorEncendido, colorApagado);
+        fijarLampara(
+            lampara,
+            false,
+            colorEncendido,
+            colorApagado
+        );
 
         return lampara;
     }
 
-
-    // Función para encender o apagar una lámpara
+    // Encender o apagar una lámpara
     function fijarLampara(
         lampara: THREE.Mesh,
         encendida: boolean,
@@ -78,40 +72,55 @@ function TorreLuz() {
         colorApagado: string
     ) {
 
-        // Si la lámpara ya está en ese estado no hacemos nada
-        // Así evitamos recalcular colores en cada cuadro de la animación
         if (lampara.userData.encendida === encendida) return;
 
         lampara.userData.encendida = encendida;
 
-        // Obtenemos el material de la lámpara para poder modificarlo
         const material = lampara.material as THREE.MeshStandardMaterial;
 
-        // Cambiamos el color según esté encendida o apagada
-        material.color.set(encendida ? colorEncendido : colorApagado);
+        material.color.set(
+            encendida ? colorEncendido : colorApagado
+        );
 
-        // Si está encendida emite luz, si está apagada no emite nada
         material.emissiveIntensity = encendida ? 1.5 : 0;
     }
 
-
-    // Definimos los colores de cada lámpara
+    // Colores
     const verdeEncendido = '#22ee55';
     const verdeApagado = '#14502a';
+
     const amarilloEncendido = '#ffd21f';
     const amarilloApagado = '#5c4c10';
+
     const rojoEncendido = '#ff2a2a';
     const rojoApagado = '#5a1414';
 
-    // Creamos las tres lámparas: verde abajo, amarilla en medio y roja arriba
-    const lamparaVerde = crearLampara(verdeEncendido, verdeApagado, alturaTorre + 0.37);
-    const lamparaAmarilla = crearLampara(amarilloEncendido, amarilloApagado, alturaTorre + 0.51);
-    const lamparaRoja = crearLampara(rojoEncendido, rojoApagado, alturaTorre + 0.65);
+    // Crear lámparas
+    const lamparaVerde = crearLampara(
+        verdeEncendido,
+        verdeApagado,
+        alturaTorre + 0.37
+    );
 
-    torre.add(lamparaVerde, lamparaAmarilla, lamparaRoja);
+    const lamparaAmarilla = crearLampara(
+        amarilloEncendido,
+        amarilloApagado,
+        alturaTorre + 0.51
+    );
 
+    const lamparaRoja = crearLampara(
+        rojoEncendido,
+        rojoApagado,
+        alturaTorre + 0.65
+    );
 
-    // Creamos la tapa negra que cierra la parte superior
+    torre.add(
+        lamparaVerde,
+        lamparaAmarilla,
+        lamparaRoja
+    );
+
+    // Tapa superior
     const tapa = cilindro(
         0.05,
         0.07,
@@ -124,27 +133,76 @@ function TorreLuz() {
 
     torre.add(tapa);
 
+    // Identificador para localizar la torre desde el visor
+    torre.userData.esTorreLuz = true;
 
-    // Función para actualizar las lámparas según el estado de la máquina
-    // Recibe el estado y el tiempo transcurrido en segundos
-    torre.userData.actualizar = (estado: EstadoMaquina, tiempoActual: number) => {
+    let usaVariables = false;
 
-        // La luz roja parpadea: cambia entre encendida y apagada varias veces por segundo
+    // Actualización tradicional por estado
+    torre.userData.actualizar = (
+        estado: EstadoMaquina,
+        tiempoActual: number
+    ) => {
+
+        // Una torre controlada por variables no debe volver a verde
+        // en cada frame del bucle de animación de la máquina.
+        if (usaVariables) return;
+
         const parpadeo = Math.sin(tiempoActual * 8) > 0;
 
-        // Normal: solo la luz verde permanece encendida
-        fijarLampara(lamparaVerde, estado === 'normal', verdeEncendido, verdeApagado);
+        fijarLampara(
+            lamparaVerde,
+            estado === 'normal',
+            verdeEncendido,
+            verdeApagado
+        );
 
-        // Advertencia: solo la luz amarilla permanece encendida
-        fijarLampara(lamparaAmarilla, estado === 'advertencia', amarilloEncendido, amarilloApagado);
+        fijarLampara(
+            lamparaAmarilla,
+            estado === 'advertencia',
+            amarilloEncendido,
+            amarilloApagado
+        );
 
-        // Falla: la luz roja parpadea
-        fijarLampara(lamparaRoja, estado === 'falla' && parpadeo, rojoEncendido, rojoApagado);
-
+        fijarLampara(
+            lamparaRoja,
+            estado === 'falla' && parpadeo,
+            rojoEncendido,
+            rojoApagado
+        );
     };
 
+    // NUEVO: actualización independiente mediante variables reales
+    torre.userData.actualizarPorVariables = (
+        verde: boolean,
+        amarillo: boolean,
+        rojo: boolean
+    ) => {
 
-    // Regresamos el grupo con toda la torre y su función de actualización
+        usaVariables = true;
+
+        fijarLampara(
+            lamparaVerde,
+            verde,
+            verdeEncendido,
+            verdeApagado
+        );
+
+        fijarLampara(
+            lamparaAmarilla,
+            amarillo,
+            amarilloEncendido,
+            amarilloApagado
+        );
+
+        fijarLampara(
+            lamparaRoja,
+            rojo,
+            rojoEncendido,
+            rojoApagado
+        );
+    };
+
     return torre;
 }
 

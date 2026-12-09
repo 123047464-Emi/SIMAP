@@ -18,15 +18,6 @@ function LineaProduccion(){
                 <Cards titulo="Crítico" valor={0} color= "#a40202" icono={<GiAlarmClock />}/>
             </div>
             <div>
-                <EtiquetaMaquina
-                nombre='Gap Filler'
-                variable="Presión"
-                valor={125}
-                unidad="kPa"
-                estado='alerta'
-                />
-            </div>
-            <div>
                 <VisorMaquina3D/>
             </div>
             <LeyendaEstado/>

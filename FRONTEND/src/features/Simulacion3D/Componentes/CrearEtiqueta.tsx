@@ -1,11 +1,11 @@
 
 import { CSS2DObject } from
-'three/addons/renderers/CSS2DRenderer.js';
+  'three/addons/renderers/CSS2DRenderer.js';
 
 type EstadoMaquina = 'normal' | 'alerta' | 'critico';
 
 function CrearEtiqueta(
-  nombre: string,
+  equipmentId: string,
   estado: EstadoMaquina
 ) {
 
@@ -15,7 +15,7 @@ function CrearEtiqueta(
 
   div.innerHTML = `
     <div class="etiqueta-encabezado">
-      <h3>${nombre}</h3>
+      <h3></h3>
       <span>${estado.toUpperCase()}</span>
     </div>
 
@@ -24,6 +24,13 @@ function CrearEtiqueta(
       <p>Esperando datos...</p>
     </div>
   `;
+
+  // Nombre fijo del equipo.
+  const nombreElemento = div.querySelector(
+    '.etiqueta-encabezado h3'
+  ) as HTMLHeadingElement;
+
+  nombreElemento.textContent = equipmentId;
 
   const estadoElemento = div.querySelector(
     '.etiqueta-encabezado span'
@@ -37,21 +44,32 @@ function CrearEtiqueta(
     '.etiqueta-lectura p'
   ) as HTMLParagraphElement;
 
-  // Cambiar el estado y el color del contorno
-  const actualizarEstado = (nuevoEstado: EstadoMaquina) => {
-    div.classList.remove('normal', 'alerta', 'critico');
+  // Actualizar el estado y el color del contorno.
+  const actualizarEstado = (
+    nuevoEstado: EstadoMaquina
+  ) => {
+
+    div.classList.remove(
+      'normal',
+      'alerta',
+      'critico'
+    );
+
     div.classList.add(nuevoEstado);
 
-    estadoElemento.textContent = nuevoEstado.toUpperCase();
+    estadoElemento.textContent =
+      nuevoEstado.toUpperCase();
   };
 
-  // Cambiar la variable que muestra la etiqueta
+  // Actualizar únicamente la lectura.
   const actualizarLectura = (
     variable: string,
     valor: string | number
   ) => {
+
     lecturaTitulo.textContent = variable;
     lecturaElemento.textContent = String(valor);
+
   };
 
   return {
@@ -62,6 +80,7 @@ function CrearEtiqueta(
     lecturaElemento,
     estadoElemento
   };
+
 }
 
 export default CrearEtiqueta;

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {caja, etiqueta} from './Materiales'
+import { caja, etiqueta } from '../../../Maquinas/Piezas/Materiales';
 function GabineteControl(alto: number, ancho: number, fondo:number){
     //Creamos el grupo para unir las piezas
     const Gabinete = new THREE.Group();

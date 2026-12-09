@@ -31,24 +31,12 @@ function AFT(ancho: number = ANCHO){
         }
     }
 
-    let estado: EstadoMaquina = 'normal';
-
-    // Función para cambiar el estado de la máquina
-    MaquinaAFT.userData.fijarEstado = (nuevoEstado: EstadoMaquina) => {
-
-        // Actualizamos el estado actual
-        estado = nuevoEstado;
-
-    };
-
-    // Recibe el tiempo transcurrido en segundos
-    MaquinaAFT.userData.actualizar = (tiempoActual: number) => {
-
-        // Actualizamos la torre de luz según el estado de la máquina
+    let estado: EstadoMaquina= 'normal';
+    
+    MaquinaAFT.userData.actualizar = (tiempoActual: number)=>{
+        //Actualizamo la torre
         torre.userData.actualizar(estado, tiempoActual);
-
-    };
-
+    }
     return MaquinaAFT;
 
 }
