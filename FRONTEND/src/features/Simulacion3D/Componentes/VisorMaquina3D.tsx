@@ -30,9 +30,7 @@ function VisorMaquina3D() {
 
     const contenedor = contenedorRef.current;
 
-    // ==========================================
     // CONEXIÓN WEBSOCKET
-    // ==========================================
 
     const socket = new WebSocket(
       "wss://pogo-dosage-erasable.ngrok-free.dev/ws"
@@ -83,9 +81,7 @@ function VisorMaquina3D() {
       );
     };
 
-    // ==========================================
     // ACTUALIZAR TORRETA Y ESTADO DE ETIQUETA
-    // ==========================================
 
     const actualizarAtornillador1 = () => {
 
@@ -606,9 +602,7 @@ function VisorMaquina3D() {
     labelCheck2.position.set(-17.5, 0, 14);
     labelCheck2.rotation.y = Math.PI;
 
-    // ==========================================
     // JAULAS
-    // ==========================================
 
     const jaula1 = Jaula(7, 6, 6);
     jaula1.position.set(-23.8, -1, 0.5);
@@ -620,9 +614,7 @@ function VisorMaquina3D() {
     const jaula3 = Jaula(5, 5, 6);
     jaula3.position.set(-2.6, -1, 17.7);
 
-    // ==========================================
     // ENSAMBLE MANUAL
-    // ==========================================
 
     const ensamble2 = EnsambleManual2(8);
     ensamble2.position.set(-15, 0, -1.2);
@@ -631,24 +623,18 @@ function VisorMaquina3D() {
     ensamble.position.set(-19.5, 0, 2.2);
     ensamble.rotation.y=Math.PI/2
 
-    // ==========================================
     // RETRABAJO
-    // ==========================================
 
     const retrabajo1 = Retrabajo();
     retrabajo1.position.set(8, 0, 18);
 
-    // ==========================================
     // YJLINK
-    // ==========================================
 
     const yjlink = YJLink();
     yjlink.position.set(-25, 0, 14);
     yjlink.rotation.y = Math.PI / 2;
 
-    // ==========================================
     // AGREGAR MÁQUINAS A ESCENA
-    // ==========================================
 
     escena.add(
       GapFiller1, GapFiller2, GapFiller3,
@@ -664,9 +650,8 @@ function VisorMaquina3D() {
       bandarobot, bandaDerecha, bandaF1, bandaF2, ensamble
     );
 
-    // ==========================================
+
     // BUSCAR TORRETAS DE GAP FILLER
-    // ==========================================
 
     gapFillers.forEach((maquina, indice) => {
 
@@ -695,9 +680,7 @@ function VisorMaquina3D() {
       torresGapFiller.length
     );
 
-    // ==========================================
     // SIMULACIÓN DE LUCES GAP FILLER
-    // ==========================================
 
     let estadoSimulacion = true;
 
@@ -734,9 +717,7 @@ function VisorMaquina3D() {
 
     }, 5000);
 
-    // ==========================================
     // MÁQUINAS CON MOVIMIENTO
-    // ==========================================
 
     const maquinas3D: THREE.Group[] = [
       GapFiller1, GapFiller2, GapFiller3,
