@@ -1,7 +1,7 @@
 import {cilindro,  Y_VITRINA, caja} from './Materiales';
 import * as THREE from 'three';
 
-function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nuestro brazo robot en otro archivo
+function BrazoRobot(escala=1, color : string= '#F23F1F'){ //EScala nos sirve para darle otro tamaño a nuestro brazo robot en otro archivo
     //creamos un propo, para reunir todas las piezas
     const robot=new THREE.Group();
 
@@ -13,7 +13,6 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
     //Colocamos el robot en su pocision
     robot.position.set(0.5, alturaVitrina, -0.1);
     //Definimos los colores del robot
-    const naranja='#F23F1F';
     const negro='#000000';
     const gris='#6e6e6e';
 
@@ -23,7 +22,7 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
             radio,
             radio,
             0.22,
-            naranja,
+            color,
             0,
             0,
             0,
@@ -49,7 +48,7 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
     const torso = new THREE.Group();
     torso.position.set(0,0.3,0);
 
-    const cuerpoTorso=caja(0.3, 0.4, 0.28, naranja, 0, 0.15,0);
+    const cuerpoTorso=caja(0.3, 0.4, 0.28, color, 0, 0.15,0);
     torso.add(cuerpoTorso);
 
     // Agregamos el torso al robot (sin esta línea solo se ve la base)
@@ -59,7 +58,7 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
     const brazoInferior=new THREE.Group();
     brazoInferior.position.set(0,0.3,0);
 
-    const cuerpoBrazo=caja(0.16, 0.8, 0.16, naranja, 0,0.4,0);
+    const cuerpoBrazo=caja(0.16, 0.8, 0.16, color, 0,0.4,0);
     brazoInferior.add(crearArticulacion(0.11), cuerpoBrazo);
 
     torso.add(brazoInferior);
@@ -68,7 +67,7 @@ function BrazoRobot(escala=1){ //EScala nos sirve para darle otro tamaño a nues
     const antebrazo=new THREE.Group();
     antebrazo.position.set(0,0.8,0);
 
-    const cuerpoAntebrazo=caja(0.13, 0.6, 0.13, naranja, 0, 0.3, 0);
+    const cuerpoAntebrazo=caja(0.13, 0.6, 0.13, color, 0, 0.3, 0);
     antebrazo.add(crearArticulacion(0.09), cuerpoAntebrazo);
 
     brazoInferior.add(antebrazo);

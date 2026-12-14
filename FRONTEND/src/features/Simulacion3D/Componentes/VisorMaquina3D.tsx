@@ -465,7 +465,7 @@ function VisorMaquina3D() {
     const Assembly1 = Assembly(2.4);
     const Assembly2 = Assembly(3.5);
 
-    const BrazoR = BrazoRobot(1.2);
+    const BrazoR = BrazoRobot(1.2, '#d000ff');
     BrazoR.position.set(3, 0, -1.2);
 
     const Assembly3 = Assembly(3);
@@ -474,10 +474,10 @@ function VisorMaquina3D() {
     // BRAZOS ROBÓTICOS
     // ==========================================
 
-    const RobotBrazo = BrazoRobot(3);
+    const RobotBrazo = BrazoRobot(3, '#80009c' );
     RobotBrazo.position.set(-4, 0, 10);
 
-    const RobotBrazo2 = BrazoRobot(3);
+    const RobotBrazo2 = BrazoRobot(3, '#a1d5fd');
     RobotBrazo2.position.set(-2, 0, 18);
 
     // ==========================================
@@ -536,7 +536,7 @@ function VisorMaquina3D() {
     // BRAZO 3
     // ==========================================
 
-    const Brazo3 = BrazoRobot(3);
+    const Brazo3 = BrazoRobot(3, '#ff00c3');
     Brazo3.position.set(-24, 0, 0);
 
     // ==========================================
