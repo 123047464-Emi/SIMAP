@@ -19,6 +19,8 @@ import YJLink from "../Maquinas/YJLink";
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import CrearEtiqueta from "./CrearEtiqueta";
 import EnsambleManual from "../Maquinas/EnsambleManual";
+import MaquinaBanda from "../Maquinas/MaquinaBanda";
+
 
 function VisorMaquina3D() {
 
@@ -526,10 +528,10 @@ function VisorMaquina3D() {
     AFT7.rotation.y = -Math.PI / 2;
 
     const AFT01 = AFT();
-    AFT01.position.set(-25.5, 0, -3);
+    AFT01.position.set(-30.5, 0, -3);
 
     const AFT03 = AFT();
-    AFT03.position.set(-23, 0, 4);
+    AFT03.position.set(-28, 0, 4);
     AFT03.rotation.y = Math.PI;
 
     // ==========================================
@@ -537,14 +539,14 @@ function VisorMaquina3D() {
     // ==========================================
 
     const Brazo3 = BrazoRobot(3, '#ff00c3');
-    Brazo3.position.set(-24, 0, 0);
+    Brazo3.position.set(-29, 0, 0);
 
     // ==========================================
     // ROUTER
     // ==========================================
 
     const Router1 = Router(5);
-    Router1.position.set(-25, 0, 7.5);
+    Router1.position.set(-30, 0, 7.5);
     Router1.rotation.y = Math.PI / 2;
 
     // ==========================================
@@ -572,11 +574,11 @@ function VisorMaquina3D() {
     banda6.rotation.y = Math.PI / 2;
 
     const bandarobot = Banda(5, 1);
-    bandarobot.position.set(-21.5, -1, 1);
+    bandarobot.position.set(-26.5, -1, 1);
     bandarobot.rotation.y = Math.PI / 2;
 
     const bandaDerecha = Banda(2.5, 1);
-    bandaDerecha.position.set(-20, -1, -1);
+    bandaDerecha.position.set(-25, -1, -1);
 
     const bandaF1 = Banda(2, -1);
     bandaF1.position.set(8, -1, 4);
@@ -605,7 +607,7 @@ function VisorMaquina3D() {
     // JAULAS
 
     const jaula1 = Jaula(7, 6, 6);
-    jaula1.position.set(-23.8, -1, 0.5);
+    jaula1.position.set(-28.8, -1, 0.5);
     jaula1.rotation.y = Math.PI / 2;
 
     const jaula2 = Jaula(5, 5, 6);
@@ -617,10 +619,10 @@ function VisorMaquina3D() {
     // ENSAMBLE MANUAL
 
     const ensamble2 = EnsambleManual2(8);
-    ensamble2.position.set(-15, 0, -1.2);
+    ensamble2.position.set(-17, 0, -1.2);
 
     const ensamble = EnsambleManual();
-    ensamble.position.set(-19.5, 0, 2.2);
+    ensamble.position.set(-24.5, 0, 2.2);
     ensamble.rotation.y=Math.PI/2
 
     // RETRABAJO
@@ -631,23 +633,18 @@ function VisorMaquina3D() {
     // YJLINK
 
     const yjlink = YJLink();
-    yjlink.position.set(-25, 0, 14);
+    yjlink.position.set(-30, 0, 14);
     yjlink.rotation.y = Math.PI / 2;
+
+    //Maquina banda
+    const maquinabanda1= MaquinaBanda();
+    maquinabanda1.position.set(4,0,14.2)
+    maquinabanda1.rotation.y= -Math.PI*3;
 
     // AGREGAR MÁQUINAS A ESCENA
 
-    escena.add(
-      GapFiller1, GapFiller2, GapFiller3,
-      Assembly1, Atornillador1, Assembly2,
-      Atornillador2, Assembly3, Atornillador3,
-      RobotBrazo, RobotBrazo2,
-      AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,
-      Brazo3, Router1,
-      banda1, banda2, banda3, banda4, banda5, banda6,
-      labelCheck, labelCheck1, labelCheck2,
-      jaula1, jaula2, jaula3,
-      BrazoR, ensamble2, retrabajo1, yjlink,
-      bandarobot, bandaDerecha, bandaF1, bandaF2, ensamble
+    escena.add(GapFiller1, GapFiller2, GapFiller3,Assembly1, Atornillador1, Assembly2,Atornillador2, Assembly3, Atornillador3,RobotBrazo, RobotBrazo2,AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,Brazo3, Router1,
+      banda1, banda2, banda3, banda4, banda5, banda6,labelCheck, labelCheck1, labelCheck2,jaula1, jaula2, jaula3,BrazoR, ensamble2, retrabajo1, yjlink,bandarobot, bandaDerecha, bandaF1, bandaF2, ensamble, maquinabanda1
     );
 
 
@@ -728,7 +725,7 @@ function VisorMaquina3D() {
       labelCheck, labelCheck1, labelCheck2,
       jaula1, jaula2, jaula3, BrazoR,
       retrabajo1, yjlink, bandarobot,
-      bandaDerecha, bandaF1, bandaF2
+      bandaDerecha, bandaF1, bandaF2, maquinabanda1
     ];
 
     // ==========================================
@@ -742,7 +739,7 @@ function VisorMaquina3D() {
       RobotBrazo, RobotBrazo2, Brazo3, BrazoR,
       AFT3, AFT5, AFT7, AFT01, AFT03,
       Router1, labelCheck, labelCheck1, labelCheck2,
-      ensamble2, retrabajo1
+      ensamble2, retrabajo1, ensamble, maquinabanda1
     ];
 
     const nombres: string[] = [
@@ -755,7 +752,7 @@ function VisorMaquina3D() {
       'AFT 6', 'Router', 'Label Check 1',
       'Label Check 2', 'Label Check 3',
       'Ensamble manual 1', 'Ensamble manual 2',
-      'Retrabajo'
+      'Retrabajo', 'Maquina banda'
     ];
 
     seleccionables.forEach((maquina, i) => {
