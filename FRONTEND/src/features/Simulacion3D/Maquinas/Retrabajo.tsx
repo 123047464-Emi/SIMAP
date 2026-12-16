@@ -7,7 +7,8 @@ import Boton from './Piezas/BotonEmergencia';
 import EstructuraMetalica from './Piezas/EstructuraMetalica';
 import Botonera from './Piezas/Botonera';
 import TorreLuz, { type EstadoMaquina } from './Piezas/TorreLuz';
-
+import PC from './Piezas/Pc';
+import Elevador from './Elevador';
 
 function Retrabajo(){
 
@@ -15,8 +16,8 @@ function Retrabajo(){
 
     const torre=TorreLuz();
     //Agregamos la vitrina de retrabajo.
-    const vitrina = VitrinaRetrabajo(2.3, 1, 2.5 );
-    vitrina.position.set(0, -1.1, -0.5)
+    const elevador = Elevador(2.3, 1, 2.7 );
+    elevador.position.set(0, 0.1, -0.5)
 
     const gabinete = GabineteR();
     gabinete.position.set(0, 0, -2);
@@ -46,12 +47,20 @@ function Retrabajo(){
         torre.userData.actualizar(estado, tiempoActual);
     }
 
+    retrabajo.userData.animar = (tiempo: number) => {
+        elevador.userData.animar(tiempo);
+    }
+
     //Agregamos botonera a la maquina
     const botoncitos=Botonera(3);
     botoncitos.position.set(-0.8, 1, -2);
     botoncitos.rotation.y=-Math.PI/2
 
-    retrabajo.add(vitrina1, gabinete, vitrina, controlGabinete, emergenciaBoton, gabinete2, metal, botoncitos, torre)
+    //Agregamos pc
+    const pcs= PC();
+    pcs.position.set(0,2.5, -2.6);
+    pcs.rotation.y= -Math.PI/3
+    retrabajo.add(vitrina1, gabinete, elevador, controlGabinete, emergenciaBoton, gabinete2, metal, botoncitos, torre, pcs)
     //Agrgamos rueditas a la vitrina
 
     return retrabajo;

@@ -213,37 +213,6 @@ function MaquinaBanda(
         );
     }
 
-    // 7. PANEL DE BOTONES
-    const yBotones = ySuperior - 0.75;
-
-    agregarCaja(
-        0.70, 0.24, 0.10,
-        '#bfc4c6',
-        -ancho / 2 - 0.05,
-        yBotones - 0.30,
-        frente
-    );
-
-    const colores = [
-        '#19c70c',
-        '#19c70c',
-        '#ffd426',
-        '#d52b25'
-    ];
-
-    for (let i = 0; i < 4; i++) {
-
-        const boton = cilindro(
-            0.065, 0.065, 0.045,
-            colores[i],
-            -ancho / 2 - 0.27 + i * 0.15,
-            yBotones - 0.30,
-            frente + 0.08
-        );
-
-        boton.rotation.x = Math.PI / 2;
-        maquina.add(boton);
-    }
 
     // 8. TORRETA VERDE
     const xTorreta = ancho / 2 - 0.30;

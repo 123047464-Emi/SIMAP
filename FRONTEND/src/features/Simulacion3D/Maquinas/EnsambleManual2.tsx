@@ -9,7 +9,7 @@ import Lampara from './Piezas/Lampara';
 import VitrinaManual from './Piezas/VitrinaManual';
 import PC from './Piezas/Pc';
 
-function EnsambleManual2(ancho = 2) {
+function EnsambleManual2() {
 
     const maquina = new THREE.Group();
     maquina.add(Gabinete(10));
@@ -72,10 +72,15 @@ function EnsambleManual2(ancho = 2) {
 
     //Agregamos pc
     const pc=PC(1, 1.5);
-    pc.position.set(0, 2, 0)
+    pc.position.set(-0.2, 2, -0.7);
+    pc.rotation.x=-Math.PI/12
+
+    const pc1=PC(1, 1.5);
+    pc1.position.set(-4.5, 2, 0.5)
+    pc1.rotation.y=Math.PI/6
 
     maquina.add(metal, gabineteEtiquetas,botones, liso, metal2,cajaNegra, cajaNegra2, cajaNegra3, cajaNegra4, cajaNegra5, 
-        cajaNegraRecta, lamp, vitrina, pc);
+        cajaNegraRecta, lamp, vitrina, pc, pc1);
     return maquina;
 }
 

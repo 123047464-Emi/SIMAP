@@ -1,10 +1,10 @@
-import VisorMaquina3D from "../features/Simulacion3D/Componentes/VisorMaquina3D";
 
+import GraficaPresion from '../Graficas/GraficaPresion'
 function Historial(){
     return(
         <>
         <h1>Historial</h1>
-        <VisorMaquina3D/>
+        <GraficaPresion/>
         </>
     );
 }

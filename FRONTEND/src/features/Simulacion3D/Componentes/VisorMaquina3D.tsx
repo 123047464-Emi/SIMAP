@@ -1,5 +1,5 @@
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
 import './VisorMaquina3D.css';
 
@@ -20,11 +20,17 @@ import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import CrearEtiqueta from "./CrearEtiqueta";
 import EnsambleManual from "../Maquinas/EnsambleManual";
 import MaquinaBanda from "../Maquinas/MaquinaBanda";
-
+import Elevador from "../Maquinas/Elevador";
+import MaquinaSalida from "../Maquinas/MaquinaSalida";
 
 function VisorMaquina3D() {
 
   const contenedorRef = useRef<HTMLDivElement>(null);
+
+  //Guarda el nombre de la maquina seleccionada 
+  const [maquinaSeleccionada, setMaquinaSeleccionada] = useState<string | null>(null);
+
+
 
   useEffect(() => {
 
@@ -618,7 +624,7 @@ function VisorMaquina3D() {
 
     // ENSAMBLE MANUAL
 
-    const ensamble2 = EnsambleManual2(8);
+    const ensamble2 = EnsambleManual2();
     ensamble2.position.set(-17, 0, -1.2);
 
     const ensamble = EnsambleManual();
@@ -628,7 +634,7 @@ function VisorMaquina3D() {
     // RETRABAJO
 
     const retrabajo1 = Retrabajo();
-    retrabajo1.position.set(8, 0, 18);
+    retrabajo1.position.set(8, 0, 18.5);
 
     // YJLINK
 
@@ -641,9 +647,18 @@ function VisorMaquina3D() {
     maquinabanda1.position.set(4,0,14.2)
     maquinabanda1.rotation.y= -Math.PI*3;
 
+
+    //Agregamos elevador
+    const elevador=Elevador(1.3, 1.5, 2) //ancho, fondo, alto
+    elevador.position.set(-26.2, 0, 4.5)
+    //Agregamos maquina de salida
+    const salida=MaquinaSalida();
+    salida.position.set(-20.5, -0.3, 14);
+    salida.rotation.y=Math.PI/2;
+
     // AGREGAR MÁQUINAS A ESCENA
 
-    escena.add(GapFiller1, GapFiller2, GapFiller3,Assembly1, Atornillador1, Assembly2,Atornillador2, Assembly3, Atornillador3,RobotBrazo, RobotBrazo2,AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,Brazo3, Router1,
+    escena.add(salida, elevador,  GapFiller1, GapFiller2, GapFiller3,Assembly1, Atornillador1, Assembly2,Atornillador2, Assembly3, Atornillador3,RobotBrazo, RobotBrazo2,AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,Brazo3, Router1,
       banda1, banda2, banda3, banda4, banda5, banda6,labelCheck, labelCheck1, labelCheck2,jaula1, jaula2, jaula3,BrazoR, ensamble2, retrabajo1, yjlink,bandarobot, bandaDerecha, bandaF1, bandaF2, ensamble, maquinabanda1
     );
 
@@ -717,7 +732,7 @@ function VisorMaquina3D() {
     // MÁQUINAS CON MOVIMIENTO
 
     const maquinas3D: THREE.Group[] = [
-      GapFiller1, GapFiller2, GapFiller3,
+      salida, elevador, GapFiller1, GapFiller2, GapFiller3,
       Atornillador1, Atornillador2, Atornillador3,
       Assembly1, Assembly2, Assembly3,
       RobotBrazo, RobotBrazo2, Brazo3, Router1,
@@ -733,7 +748,7 @@ function VisorMaquina3D() {
     // ==========================================
 
     const seleccionables: THREE.Group[] = [
-      GapFiller1, GapFiller2, GapFiller3,
+      salida, GapFiller1, GapFiller2, GapFiller3,
       Atornillador1, Atornillador2, Atornillador3,
       Assembly1, Assembly2, Assembly3,
       RobotBrazo, RobotBrazo2, Brazo3, BrazoR,
@@ -916,12 +931,15 @@ function VisorMaquina3D() {
 
         }
 
+        setMaquinaSeleccionada(String(maquina.userData.nombre))
+
         enfocar(maquina);
 
       } else if (vistaGeneral) {
 
         enfoque = vistaGeneral;
         vistaGeneral = null;
+        setMaquinaSeleccionada(null);
 
       }
 
@@ -942,13 +960,16 @@ function VisorMaquina3D() {
     // ==========================================
 
     const inicio = performance.now();
-
+    const reloj= new THREE.Clock();
     let animationId: number;
 
     const animate = () => {
 
       animationId = requestAnimationFrame(animate);
 
+      elevador.userData.animar(reloj.getElapsedTime());
+      retrabajo1.userData.animar(reloj.getElapsedTime());
+      
       const tiempo = (
         performance.now() - inicio
       ) / 1000;
@@ -1088,10 +1109,22 @@ function VisorMaquina3D() {
   }, []);
 
   return (
-    <div
-      ref={contenedorRef}
-      className="visor-maquina-3D"
-    />
+    <div className="visor-maquina-layout">
+
+      {/* Visor 3D */}
+      <div
+        ref={contenedorRef}
+        className="visor-maquina-3D"
+      />
+
+      {/* Nombre de la máquina seleccionada */}
+      <div className="panel-maquina">
+        <h2>
+          Máquina seleccionada: {maquinaSeleccionada ?? "Ninguna"}
+        </h2>
+      </div>
+
+    </div>
   );
 
 }
