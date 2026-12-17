@@ -22,13 +22,26 @@ import EnsambleManual from "../Maquinas/EnsambleManual";
 import MaquinaBanda from "../Maquinas/MaquinaBanda";
 import Elevador from "../Maquinas/Elevador";
 import MaquinaSalida from "../Maquinas/MaquinaSalida";
+import PanelMaquinas from "./PanelMaquinas";
+
+const variablesAtornillador: Record<string, string> = {
+  G_Variable2: 'Resultado OK/NOK',
+  G_Variable3: 'Tiempo Atornillado',
+  G_Variable4: 'Torque Actual',
+  G_Variable6: 'Torque objetivo',
+  G_Variable8: 'Angulo Actual'
+};
 
 function VisorMaquina3D() {
 
   const contenedorRef = useRef<HTMLDivElement>(null);
 
   //Guarda el nombre de la maquina seleccionada 
-  const [maquinaSeleccionada, setMaquinaSeleccionada] = useState<string | null>(null);
+  const [maquinaSeleccionada, setMaquinaSeleccionada] = useState<string | null> (null);
+
+  const [datosAtornillador1, setDatosAtornillador1] = useState<Record<string, string | number>>({});
+  const [datosGrafica, setDatosGrafica] = useState<{ ciclo: string; valor: number }[]>([]);
+  const [estadoAtornillador1, setEstadoAtornillador1] = useState('Esperando datos');
 
 
 
@@ -37,8 +50,6 @@ function VisorMaquina3D() {
     if (!contenedorRef.current) return;
 
     const contenedor = contenedorRef.current;
-
-    // CONEXIÓN WEBSOCKET
 
     const socket = new WebSocket(
       "wss://pogo-dosage-erasable.ngrok-free.dev/ws"
@@ -49,31 +60,26 @@ function VisorMaquina3D() {
       G_Variable3: 0,
       G_Variable4: 0,
       G_Variable6: 0,
-      G_Variable8: 0, 
+      G_Variable8: 0,
       G_Variable11: 1,
       G_Variable12: 0,
       G_Variable13: 0
-
     };
 
     const diccionario: Record<string, string> = {
       G_Variable2: 'Resultado OK/NOK',
       G_Variable3: 'Tiempo Atornillado',
       G_Variable4: 'Torque Actual',
-      G_Variable6:  'Torque objetivo',
+      G_Variable6: 'Torque objetivo',
       G_Variable8: 'Angulo Actual'
     };
 
+    const etiquetaAtornillador1 = CrearEtiqueta('Atornillador 01', 'normal');
+    const etiquetaAtornillador3 = CrearEtiqueta('Atornillador 03', 'normal');
+    let cicloGrafica = 0;
+    let tieneEstadoAtornillador = false;
+
     let torreAtornillador1: THREE.Object3D | undefined;
-
-    let etiquetaAtornillador1:
-      ReturnType<typeof CrearEtiqueta> | undefined;
-
-    let etiquetaAtornillador3:
-      ReturnType<typeof CrearEtiqueta> | undefined;
-
-    let tiempoCambioEtiqueta: number | undefined;
-    let tiempoCambioGapFiller: number | undefined;
 
     const actualizarLecturaAtornillador1 = (
       variable: string,
@@ -94,16 +100,13 @@ function VisorMaquina3D() {
     const actualizarAtornillador1 = () => {
 
       // Verde: Variable 11.
-      const verde =
-        valoresAtornillador1.G_Variable11 !== 0;
+      const verde = valoresAtornillador1.G_Variable11 !== 0;
 
       // Amarillo: Variable 12.
-      const amarillo =
-        valoresAtornillador1.G_Variable13 !== 0;
+      const amarillo = valoresAtornillador1.G_Variable13 !== 0;
 
       // Rojo: Variable 13.
-      const rojo =
-        valoresAtornillador1.G_Variable12 !== 0;
+      const rojo = valoresAtornillador1.G_Variable12 !== 0;
 
       // Actualizar torreta.
       torreAtornillador1?.userData.actualizarPorVariables?.(
@@ -122,125 +125,66 @@ function VisorMaquina3D() {
 
       etiquetaAtornillador1?.actualizarEstado(estadoEtiqueta);
       etiquetaAtornillador3?.actualizarEstado(estadoEtiqueta);
-
+      if (!tieneEstadoAtornillador) return;
+      setEstadoAtornillador1(estadoEtiqueta === 'critico'
+        ? 'Crítico'
+        : estadoEtiqueta === 'alerta'
+          ? 'Con alarma'
+          : 'En funcionamiento');
     };
 
-    // ==========================================
-    // RECIBIR DATOS WEBSOCKET
-    // ==========================================
-
     socket.onopen = () => {
-
       console.log("Conectado al WebSocket");
-
     };
 
     socket.onmessage = (evento) => {
-
       try {
-
         const datos = JSON.parse(evento.data);
-
-        console.log("MENSAJE ORIGINAL:", evento.data);
-
-
-        console.log("OBJETO RECIBIDO:", datos);
-        console.log("KEY:", datos.key);
-        console.log("VALUE:", datos.value);
-        console.log("TIPO:", typeof datos.value);
-
-        console.log("Mensaje recibido:", datos);
-
-        const variable =
-          typeof datos.key === 'string'
-            ? datos.key.split('.').pop()?.replace(/\s+/g, '')
-            : undefined;
-
+        const variable = typeof datos.key === 'string'
+          ? datos.key.split('.').pop()?.replace(/\s+/g, '')
+          : undefined;
         const valor = datos.value;
 
-        if (
-          !variable ||
-          (typeof valor !== 'string' && typeof valor !== 'number')
-        ) {
-          return;
-        }
+        if (!variable || (typeof valor !== 'string' && typeof valor !== 'number')) return;
 
-        switch (variable) {
+        if (variable in variablesAtornillador) {
+          valoresAtornillador1[variable] = valor;
+          setDatosAtornillador1((datosAnteriores) => ({
+            ...datosAnteriores,
+            [variable]: valor
+          }));
+          actualizarLecturaAtornillador1(variable, valor);
 
-          // ==================================
-          // VARIABLES DE LA ETIQUETA
-          // ==================================
-
-          case 'G_Variable2':
-          case 'G_Variable3':
-          case 'G_Variable4':
-          case 'G_Variable6':
-          case 'G_Variable8':
-
-            valoresAtornillador1[variable] = valor;
-
-            console.log(
-              `Lectura recibida ${variable}:`,
-              valor
-            );
-
-            break;
-
-          // ==================================
-          // VARIABLES DE LA TORRETA
-          // ==================================
-
-          case 'G_Variable11':
-          case 'G_Variable12':
-          case 'G_Variable13': {
-
+          if (variable === 'G_Variable4') {
             const valorNumerico = Number(valor);
-            if (!Number.isFinite(valorNumerico)) break;
-
-            valoresAtornillador1[variable] = valorNumerico;
-
-            console.log(
-              `Dato real recibido ${variable}:`,
-              valor
-            );
-
-            actualizarAtornillador1();
-
-            break;
+            if (Number.isFinite(valorNumerico)) {
+              cicloGrafica += 1;
+              setDatosGrafica((datosAnteriores) => [
+                ...datosAnteriores,
+                { ciclo: String(cicloGrafica), valor: valorNumerico }
+              ].slice(-30));
+            }
           }
-
-          default:
-
-            console.log(
-              "Otra variable recibida:",
-              variable
-            );
-
-            break;
-
         }
 
+        if (['G_Variable11', 'G_Variable12', 'G_Variable13'].includes(variable)) {
+          const valorNumerico = Number(valor);
+          if (!Number.isFinite(valorNumerico)) return;
+          valoresAtornillador1[variable] = valorNumerico;
+          tieneEstadoAtornillador = true;
+          actualizarAtornillador1();
+        }
       } catch (error) {
-
-        console.error(
-          "Error al procesar mensaje:",
-          error
-        );
-
+        console.error("Error al procesar mensaje:", error);
       }
-
     };
 
     socket.onerror = (error) => {
-
       console.error("Error WebSocket", error);
-
     };
 
     socket.onclose = () => {
-
       console.log("Conexión cerrada");
-
     };
 
     // ==========================================
@@ -365,15 +309,29 @@ function VisorMaquina3D() {
     const GapFiller1 = GapFiller();
     const GapFiller2 = GapFiller();
     const GapFiller3 = GapFiller();
-
-    const gapFillers = [
-      GapFiller1,
-      GapFiller2,
-      GapFiller3
-    ];
-
-    // Torretas exclusivas de Gap Filler.
+    const gapFillers = [GapFiller1, GapFiller2, GapFiller3];
     const torresGapFiller: THREE.Object3D[] = [];
+
+    gapFillers.forEach((maquina) => {
+      maquina.traverse((objeto) => {
+        if (objeto.userData.esTorreLuz) torresGapFiller.push(objeto);
+      });
+    });
+
+    let estadoSimulacion = true;
+    torresGapFiller.forEach((torre) => {
+      torre.userData.actualizarPorVariables?.(true, false, false);
+    });
+    const tiempoCambioGapFiller = window.setInterval(() => {
+      estadoSimulacion = !estadoSimulacion;
+      torresGapFiller.forEach((torre) => {
+        torre.userData.actualizarPorVariables?.(
+          estadoSimulacion,
+          !estadoSimulacion,
+          false
+        );
+      });
+    }, 5000);
 
     // ==========================================
     // ATORNILLADOR 1
@@ -381,16 +339,9 @@ function VisorMaquina3D() {
 
     const Atornillador1 = Atornillador(2.4);
 
-    const divetiqueta = CrearEtiqueta(
-      'Atornillador 01',
-      'normal'
-    );
-
-    etiquetaAtornillador1 = divetiqueta;
-
-    Atornillador1.add(divetiqueta.etiqueta);
-
-    divetiqueta.etiqueta.position.set(0, 1, 0);
+    Atornillador1.add(etiquetaAtornillador1.etiqueta);
+    etiquetaAtornillador1.etiqueta.position.set(0, 1, 0);
+    etiquetaAtornillador1.etiqueta.visible = false;
 
     const variablesEtiqueta = [
       'G_Variable2',
@@ -400,18 +351,13 @@ function VisorMaquina3D() {
     ];
 
     let indiceLectura = 0;
-
     const cambiarLectura = () => {
       const variable = variablesEtiqueta[indiceLectura];
-      actualizarLecturaAtornillador1(
-        variable,
-        valoresAtornillador1[variable]
-      );
+      actualizarLecturaAtornillador1(variable, valoresAtornillador1[variable]);
       indiceLectura = (indiceLectura + 1) % variablesEtiqueta.length;
     };
-
     cambiarLectura();
-    tiempoCambioEtiqueta = window.setInterval(cambiarLectura, 5000);
+    const tiempoCambioEtiqueta = window.setInterval(cambiarLectura, 5000);
 
     // ==========================================
     // BUSCAR TORRETA DEL ATORNILLADOR
@@ -435,9 +381,6 @@ function VisorMaquina3D() {
       torreAtornillador1
     );
 
-    // Actualizar el estado inicial de la torreta.
-    actualizarAtornillador1();
-
     // ==========================================
     // OTROS ATORNILLADORES
     // ==========================================
@@ -449,17 +392,11 @@ function VisorMaquina3D() {
     //  'Atornillador 02',
     //  'normal'
     //);
-    etiquetaAtornillador3 = CrearEtiqueta(
-      'Atornillador 03',
-      'normal'
-    );
-
-    //Atornillador2.add(etiquetaAtornillador2.etiqueta);
     Atornillador3.add(etiquetaAtornillador3.etiqueta);
 
     //etiquetaAtornillador2.etiqueta.position.set(0, -1, 0);
     etiquetaAtornillador3.etiqueta.position.set(0, 1, 0);
-
+    etiquetaAtornillador3.etiqueta.visible=false;
     actualizarLecturaAtornillador1(
       variablesEtiqueta[0],
       valoresAtornillador1[variablesEtiqueta[0]]
@@ -652,87 +589,20 @@ function VisorMaquina3D() {
     const elevador=Elevador(1.3, 1.5, 2) //ancho, fondo, alto
     elevador.position.set(-26.2, 0, 4.5)
     //Agregamos maquina de salida
-    const salida=MaquinaSalida();
-    salida.position.set(-20.5, -0.3, 14);
-    salida.rotation.y=Math.PI/2;
+    const salida1=MaquinaSalida();
+    salida1.position.set(-20.2, -0.3, 14);
+    salida1.rotation.y=Math.PI/2;
 
     // AGREGAR MÁQUINAS A ESCENA
 
-    escena.add(salida, elevador,  GapFiller1, GapFiller2, GapFiller3,Assembly1, Atornillador1, Assembly2,Atornillador2, Assembly3, Atornillador3,RobotBrazo, RobotBrazo2,AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,Brazo3, Router1,
+    escena.add(salida1, elevador,  GapFiller1, GapFiller2, GapFiller3,Assembly1, Atornillador1, Assembly2,Atornillador2, Assembly3, Atornillador3,RobotBrazo, RobotBrazo2,AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,Brazo3, Router1,
       banda1, banda2, banda3, banda4, banda5, banda6,labelCheck, labelCheck1, labelCheck2,jaula1, jaula2, jaula3,BrazoR, ensamble2, retrabajo1, yjlink,bandarobot, bandaDerecha, bandaF1, bandaF2, ensamble, maquinabanda1
     );
-
-
-    // BUSCAR TORRETAS DE GAP FILLER
-
-    gapFillers.forEach((maquina, indice) => {
-
-      let encontradas = 0;
-
-      maquina.traverse((objeto) => {
-
-        if (objeto.userData.esTorreLuz) {
-
-          torresGapFiller.push(objeto);
-
-          encontradas++;
-
-        }
-
-      });
-
-      console.log(
-        `Gap Filler ${indice + 1}: ${encontradas} torretas encontradas`
-      );
-
-    });
-
-    console.log(
-      "Total de torretas Gap Filler:",
-      torresGapFiller.length
-    );
-
-    // SIMULACIÓN DE LUCES GAP FILLER
-
-    let estadoSimulacion = true;
-
-    // Iniciar en verde.
-    torresGapFiller.forEach((torre) => {
-
-      torre.userData.actualizarPorVariables?.(
-        true,
-        false,
-        false
-      );
-
-    });
-
-    // Cambiar entre verde y amarillo cada 5 segundos.
-    tiempoCambioGapFiller = window.setInterval(() => {
-
-      estadoSimulacion = !estadoSimulacion;
-
-      torresGapFiller.forEach((torre) => {
-
-        torre.userData.actualizarPorVariables?.(
-          estadoSimulacion,
-          !estadoSimulacion,
-          false
-        );
-
-      });
-
-      console.log(
-        "Simulación Gap Filler:",
-        estadoSimulacion ? "VERDE" : "AMARILLO"
-      );
-
-    }, 5000);
 
     // MÁQUINAS CON MOVIMIENTO
 
     const maquinas3D: THREE.Group[] = [
-      salida, elevador, GapFiller1, GapFiller2, GapFiller3,
+      elevador, GapFiller1, GapFiller2, GapFiller3,
       Atornillador1, Atornillador2, Atornillador3,
       Assembly1, Assembly2, Assembly3,
       RobotBrazo, RobotBrazo2, Brazo3, Router1,
@@ -740,7 +610,7 @@ function VisorMaquina3D() {
       labelCheck, labelCheck1, labelCheck2,
       jaula1, jaula2, jaula3, BrazoR,
       retrabajo1, yjlink, bandarobot,
-      bandaDerecha, bandaF1, bandaF2, maquinabanda1
+      bandaDerecha, bandaF1, bandaF2, maquinabanda1, salida1
     ];
 
     // ==========================================
@@ -748,13 +618,13 @@ function VisorMaquina3D() {
     // ==========================================
 
     const seleccionables: THREE.Group[] = [
-      salida, GapFiller1, GapFiller2, GapFiller3,
+      GapFiller1, GapFiller2, GapFiller3,
       Atornillador1, Atornillador2, Atornillador3,
       Assembly1, Assembly2, Assembly3,
       RobotBrazo, RobotBrazo2, Brazo3, BrazoR,
       AFT3, AFT5, AFT7, AFT01, AFT03,
       Router1, labelCheck, labelCheck1, labelCheck2,
-      ensamble2, retrabajo1, ensamble, maquinabanda1
+      ensamble2, retrabajo1, ensamble, maquinabanda1, salida1
     ];
 
     const nombres: string[] = [
@@ -767,7 +637,7 @@ function VisorMaquina3D() {
       'AFT 6', 'Router', 'Label Check 1',
       'Label Check 2', 'Label Check 3',
       'Ensamble manual 1', 'Ensamble manual 2',
-      'Retrabajo', 'Maquina banda'
+      'Retrabajo', 'Maquina banda', 'Salida'
     ];
 
     seleccionables.forEach((maquina, i) => {
@@ -923,23 +793,45 @@ function VisorMaquina3D() {
       if (maquina) {
 
         if (!vistaGeneral) {
-
           vistaGeneral = {
             posicion: camara.position.clone(),
             objetivo: controlador.target.clone()
           };
-
         }
 
-        setMaquinaSeleccionada(String(maquina.userData.nombre))
+        setMaquinaSeleccionada(String(maquina.userData.nombre));
+
+        // Ocultar todas las etiquetas
+        etiquetaAtornillador1.etiqueta.visible = false;
+        etiquetaAtornillador3.etiqueta.visible = false;
+
+        // Mostrar la etiqueta de la máquina seleccionada
+        if (maquina.userData.nombre === 'Atornillador 1') {
+          etiquetaAtornillador1.etiqueta.visible = true;
+          if (!tieneEstadoAtornillador) {
+            setEstadoAtornillador1('Esperando datos');
+          }
+        }
+
+        if (maquina.userData.nombre === 'Atornillador 3') {
+          etiquetaAtornillador3.etiqueta.visible = true;
+        }
 
         enfocar(maquina);
 
-      } else if (vistaGeneral) {
+      } else {
 
-        enfoque = vistaGeneral;
-        vistaGeneral = null;
+        // Ocultar todas las etiquetas al deseleccionar
+        etiquetaAtornillador1.etiqueta.visible = false;
+        etiquetaAtornillador3.etiqueta.visible = false;
+
+        // Quitar la selección
         setMaquinaSeleccionada(null);
+
+        if (vistaGeneral) {
+          enfoque = vistaGeneral;
+          vistaGeneral = null;
+        }
 
       }
 
@@ -969,6 +861,7 @@ function VisorMaquina3D() {
 
       elevador.userData.animar(reloj.getElapsedTime());
       retrabajo1.userData.animar(reloj.getElapsedTime());
+      salida1.userData.animar(reloj.getElapsedTime());
       
       const tiempo = (
         performance.now() - inicio
@@ -1027,15 +920,9 @@ function VisorMaquina3D() {
 
       socket.close();
 
-      // Detener simulación de Gap Filler.
       if (tiempoCambioGapFiller !== undefined) {
-
-        window.clearInterval(
-          tiempoCambioGapFiller
-        );
-
+        window.clearInterval(tiempoCambioGapFiller);
       }
-
       if (tiempoCambioEtiqueta !== undefined) {
         window.clearInterval(tiempoCambioEtiqueta);
       }
@@ -1118,13 +1005,24 @@ function VisorMaquina3D() {
       />
 
       {/* Nombre de la máquina seleccionada */}
-      <div className="panel-maquina">
-        <h2>
-          Máquina seleccionada: {maquinaSeleccionada ?? "Ninguna"}
-        </h2>
-      </div>
-
+      {maquinaSeleccionada &&(
+        <PanelMaquinas
+          maquina={maquinaSeleccionada}
+          datos={maquinaSeleccionada === 'Atornillador 1'
+            ? Object.entries(datosAtornillador1).map(([variable, valor]) => ({
+                nombre: variablesAtornillador[variable] ?? variable,
+                valor
+              }))
+            : []}
+          datosGrafica={maquinaSeleccionada === 'Atornillador 1' ? datosGrafica : []}
+          nombreVariableGrafica="Torque"
+          estado={maquinaSeleccionada === 'Atornillador 1'
+            ? estadoAtornillador1
+            : 'Esperando datos'}
+        />
+      )}
     </div>
+    
   );
 
 }

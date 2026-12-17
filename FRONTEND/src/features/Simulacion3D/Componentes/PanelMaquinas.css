@@ -1,0 +1,132 @@
+
+.panel-maquina {
+    position: absolute;
+    top: 20px;
+    right: 150px;
+    width: 380px;
+    max-height: calc(100% - 40px);
+    overflow-y: auto;
+    padding: 22px;
+    background: #dfdfe0;
+    color: #3f1a4f;
+    border: 1px solid #cadfff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(193, 190, 255, 0.35);
+    z-index: 10;
+    font-family: Arial, sans-serif;
+}
+
+/* Encabezado */
+
+.encabezado-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.encabezado-panel h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.estado-maquina {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: rgba(141, 131, 163, 0.15);
+    color: #4ade80;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Secciones */
+
+.seccion-variables,
+.seccion-analisis {
+    margin-bottom: 24px;
+}
+
+.seccion-variables h3,
+.seccion-analisis h3 {
+    margin: 0 0 15px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000000;
+}
+
+/* Variables */
+
+.contenedor-variables {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.tarjeta-variable {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 15px;
+    background: rgb(221,190, 230);
+    border: 1px solid #759cd6;
+    border-radius: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.tarjeta-variable:hover {
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+}
+
+.tarjeta-variable span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.tarjeta-variable strong {
+    color: #000000;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Análisis */
+
+.seccion-analisis {
+    padding: 16px;
+    background: rgb(217, 198, 255);
+    border: 1px solid #303d50;
+    border-radius: 10px;
+}
+
+.seccion-analisis p {
+    margin: 0;
+    color: #502667;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Scroll */
+
+.panel-maquina::-webkit-scrollbar {
+    width: 5px;
+}
+
+.panel-maquina::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 600px) {
+    .panel-maquina {
+        top: 10px;
+        right: 10px;
+        width: calc(100% - 60px);
+        max-height: calc(100% - 20px);
+        padding: 16px;
+    }
+}

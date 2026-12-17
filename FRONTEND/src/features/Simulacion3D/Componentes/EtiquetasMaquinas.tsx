@@ -1,5 +1,6 @@
 
 import './EtiquetasMaquinas.css'
+
 interface Props{
     nombre: string;
     variable?:string;

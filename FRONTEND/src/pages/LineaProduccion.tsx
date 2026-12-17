@@ -5,8 +5,7 @@ import LeyendaEstado from "../Componentes/Leyendas/LeyendaEstado";
 import { IoSettingsSharp } from "react-icons/io5";
 import { CiCircleCheck } from "react-icons/ci";
 import { GiAlarmClock } from "react-icons/gi";
-import EtiquetaMaquina from "../features/Simulacion3D/Componentes/EtiquetasMaquinas";
-
+import '../features/Simulacion3D/Componentes/EtiquetasMaquinas.css'
 function LineaProduccion(){
     return(
         <div className="card-line">

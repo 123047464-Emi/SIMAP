@@ -51,6 +51,8 @@ function Retrabajo(){
         elevador.userData.animar(tiempo);
     }
 
+    
+
     //Agregamos botonera a la maquina
     const botoncitos=Botonera(3);
     botoncitos.position.set(-0.8, 1, -2);
