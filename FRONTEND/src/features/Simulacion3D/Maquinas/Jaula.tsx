@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import {caja, Y_PISO} from './Piezas/Materiales';
 
-
 // Función para crear la textura de la malla
 // Dibujamos una cuadrícula de líneas delgadas sobre un fondo transparente
 function crearTexturaMalla() {
@@ -124,8 +123,11 @@ function Jaula(ancho = 4, fondo = 3, alto = 2.2) { //ancho= 4, fondo = 3, alto =
     //paredIzquierda.rotation.y=Math.PI/2;
     //paredDerecha.position.set(ancho/2,0,0);
     //paredDerecha.rotation.y=Math.PI/2;  
+
     cerca.add(paredfrente, paredAtras);
     // Regresamos el grupo con toda la cerca
+
+
     return cerca;
 }
 

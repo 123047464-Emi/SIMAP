@@ -1,10 +1,10 @@
 .header {
   width: 100%; /* Ocupa todo el ancho disponible */
-  height: 65px; /* Altura del encabezado */
+  height: 95px; /* Altura del encabezado */
 
   background-color:#ffffff; /*#091321; /* Fondo azul oscuro */
 
-  border-bottom: 1px solid #7eace3; /* Línea inferior */
+  border-bottom: 1px solid #f1f1f1; /* Línea inferior */
 
   display: flex; /* Coloca los elementos en una misma fila */
   align-items: center; /* Centra los elementos verticalmente */
@@ -25,7 +25,7 @@
   width: 19px; /* Ancho del icono */
   height: 19px; /* Alto del icono */
 
-  border: 2px solid #43bdd0; /* Borde color turquesa */
+  border: 2px solid #ffffff; /* Borde color turquesa */
 
   transform: rotate(45deg); /* Gira el cuadrado 45 grados */
 
@@ -38,7 +38,7 @@
 .logo-icon span {
   width: 9px;
   height: 9px;
-  border: 1px solid #43bdd0;
+  border: 1px solid #ffffff;
 }
 
 
@@ -77,7 +77,7 @@
 }
 
 .header-clock {
-  color: #183656;
+  color: #5f0079;
   font-size: 26px;
   letter-spacing: 1px;
 }
@@ -91,15 +91,22 @@
 
 .header-logo h1 {
   color: #041f3b;
-  font-size: 35px;
+  font-size: 40px;
   letter-spacing: 3px;
   font-weight: 700;
   margin: 0;
 }
 
 .header-text p {
-  color: #183656;
-  font-size: 12px;
+  color: #23002d;
+  font-size: 16px;
+  font-weight: bold;
   margin: 0;
   letter-spacing: 0.5px;
+}
+
+.header-logo-image {
+  width: 180px;
+  height: 170px;
+  object-fit: contain;
 }

@@ -23,6 +23,7 @@ import MaquinaBanda from "../Maquinas/MaquinaBanda";
 import Elevador from "../Maquinas/Elevador";
 import MaquinaSalida from "../Maquinas/MaquinaSalida";
 import PanelMaquinas from "./PanelMaquinas";
+import Boton from "../Maquinas/Piezas/BotonEmergencia";
 
 const variablesAtornillador: Record<string, string> = {
   G_Variable2: 'Resultado OK/NOK',
@@ -477,6 +478,11 @@ function VisorMaquina3D() {
     AFT03.position.set(-28, 0, 5.8);
     AFT03.rotation.y = Math.PI;
 
+    //Agregamos el boton de emergencia
+    const emergencia=Boton();
+    emergencia.position.set(-25.2, 2.5, 6.4);
+    emergencia.rotation.y=Math.PI/2
+
     // ==========================================
     // BRAZO 3
     // ==========================================
@@ -512,8 +518,14 @@ function VisorMaquina3D() {
     const banda3 = Banda(6, -1);
     banda3.position.set(4.5, -1, 14.3);
 
-    const banda4 = Banda(6, -1);
+    const banda4 = Banda(7, -1);
     banda4.position.set(-1.2, -1, 14.3);
+
+    const bandacentro = Banda(4, -1);
+    bandacentro.position.set(-2.1, -1, 14.3);
+
+    const bandacentro2 = Banda(4, -1);
+    bandacentro2.position.set(-6.5, -1, 14.3);
 
     const banda5 = Banda(2, 1);
     banda5.position.set(6.5, -1, -0.9);
@@ -522,12 +534,12 @@ function VisorMaquina3D() {
     banda6.position.set(8, -1, -0.32);
     banda6.rotation.y = Math.PI / 2;
 
-    const bandarobot = Banda(5, 1);
-    bandarobot.position.set(-26.5, -1, 1);
+    const bandarobot = Banda(6, 1);
+    bandarobot.position.set(-26.1, -1, 2);
     bandarobot.rotation.y = Math.PI / 2;
 
-    const bandaDerecha = Banda(2.5, 1);
-    bandaDerecha.position.set(-25, -1, -1);
+    const bandaDerecha = Banda(4.5, 1);
+    bandaDerecha.position.set(-24.2, -1, -1);
 
     const bandaF1 = Banda(2, -1);
     bandaF1.position.set(8, -1, 4);
@@ -571,11 +583,11 @@ function VisorMaquina3D() {
     ensamble2.position.set(-17, 0, -1.2);
 
     const ensamble = EnsambleManual();
-    ensamble.position.set(-23.5, 0, 2.2);
+    ensamble.position.set(-23.5, 0, 2.7);
     ensamble.rotation.y=Math.PI/2
 
-    const bandaensamble=Banda(4, 1);
-    bandaensamble.position.set(-25, -1, 1.5);
+    const bandaensamble=Banda(5.5, 1);
+    bandaensamble.position.set(-25, -1, 2.3);
     bandaensamble.rotation.y=Math.PI/2
 
     // RETRABAJO
@@ -607,7 +619,7 @@ function VisorMaquina3D() {
 
     escena.add(salida1, elevador,  GapFiller1, GapFiller2, GapFiller3,Assembly1, Atornillador1, Assembly2,Atornillador2, Assembly3, Atornillador3,RobotBrazo, RobotBrazo2,AFT2, AFT3, AFT5, AFT7, AFT01, AFT03,Brazo3, Router1,
       banda1, banda2, banda3, banda4, banda5, banda6,labelCheck, labelCheck1, labelCheck2,jaula1, jaula2, jaula3,BrazoR, ensamble2, retrabajo1, yjlink,bandarobot, bandaDerecha, bandaF1, bandaF2, ensamble, maquinabanda1, 
-      bandaGapAt, bandaGap2, bandaensamble
+      bandaGapAt, bandaGap2, bandaensamble, bandacentro, bandacentro2, emergencia
     );
 
     // MÁQUINAS CON MOVIMIENTO
@@ -621,7 +633,7 @@ function VisorMaquina3D() {
       labelCheck, labelCheck1, labelCheck2,
       jaula1, jaula2, jaula3, BrazoR,
       retrabajo1, yjlink, bandarobot,
-      bandaDerecha, bandaF1, bandaF2, maquinabanda1, salida1, bandaGapAt, bandaGap2, bandaensamble
+      bandaDerecha, bandaF1, bandaF2, maquinabanda1, salida1, bandaGapAt, bandaGap2, bandaensamble, bandacentro, bandacentro2, AFT01, AFT03, AFT2, AFT3, AFT5,  AFT7
     ];
 
     // ==========================================
@@ -818,14 +830,14 @@ function VisorMaquina3D() {
 
         // Mostrar la etiqueta de la máquina seleccionada
         if (maquina.userData.nombre === 'Atornillador 1') {
-          etiquetaAtornillador1.etiqueta.visible = true;
+          etiquetaAtornillador1.etiqueta.visible = false;
           if (!tieneEstadoAtornillador) {
             setEstadoAtornillador1('Esperando datos');
           }
         }
 
         if (maquina.userData.nombre === 'Atornillador 3') {
-          etiquetaAtornillador3.etiqueta.visible = true;
+          etiquetaAtornillador3.etiqueta.visible = false;
         }
 
         enfocar(maquina);
@@ -873,6 +885,7 @@ function VisorMaquina3D() {
       elevador.userData.animar(reloj.getElapsedTime());
       retrabajo1.userData.animar(reloj.getElapsedTime());
       salida1.userData.animar(reloj.getElapsedTime());
+
       
       const tiempo = (
         performance.now() - inicio

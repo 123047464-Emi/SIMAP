@@ -70,7 +70,7 @@
     flex-direction: column;
     gap: 9px;
     padding: 15px;
-    background: rgb(221,190, 230);
+    background: rgb(57, 1, 73); /*rgb(221,190, 230)*/
     border: 1px solid #759cd6;
     border-radius: 10px;
     transition: border-color 0.2s, transform 0.2s;
@@ -82,7 +82,7 @@
 }
 
 .tarjeta-variable span {
-    color: #94a3b8;
+    color: #451d4f; /*#94a3b8*/
     font-size: 12px;
 }
 

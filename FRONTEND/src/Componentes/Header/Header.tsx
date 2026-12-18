@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import './Header.css';
-
+import Logo from '../../../public/Logo.png'
 // Creamos el componente Header.
 // Un componente es una parte de la interfaz que podemos reutilizar.
 function Header() {
@@ -29,9 +29,14 @@ function Header() {
     <header className="header">
       {/* Contenedor que agrupa el icono y el nombre */}
       <div className="header-logo">
+        <img
+        src={Logo}
+        alt="Logo SIMAP"
+        className="header-logo-image"
+        />
+
         <div className='header-text'>
           {/* Nombre del sistema */}
-          <h1>SIMAP</h1>
           <p>Sistema inteligente de mantenimiento preventivo para equipos de producción</p>
         </div>
       </div>
