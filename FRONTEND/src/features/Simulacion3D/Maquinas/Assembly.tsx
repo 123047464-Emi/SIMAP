@@ -13,7 +13,7 @@ import BrazoRobot from './Piezas/BrazoRobot';
 import { ANCHO } from './Piezas/Materiales';
 
 // Función para construir la máquina Atornillador
-function Assembly(ancho: number = ANCHO, colorBrazo: string= '#bda4ee') {
+function Assembly(ancho: number = ANCHO, colorBrazo: string= '#f6f6f6') {
     //como hago para ue el ancho de la maquina assemby pueda cambiarsela en el visor de la maquina3d sin akterar las otras que cree}
     // Creamos un grupo para reunir todas las piezas de la máquina
     const maquina = new THREE.Group();

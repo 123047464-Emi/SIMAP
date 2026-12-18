@@ -8,6 +8,7 @@ import Caja from './Piezas/Caja';
 import Lampara from './Piezas/Lampara';
 import VitrinaManual from './Piezas/VitrinaManual';
 import PC from './Piezas/Pc';
+//import { caja } from './Piezas/Materiales';
 
 function EnsambleManual2() {
 
@@ -78,6 +79,9 @@ function EnsambleManual2() {
     const pc1=PC(1, 1.5);
     pc1.position.set(-4.5, 2, 0.5)
     pc1.rotation.y=Math.PI/6
+
+    //const bandas= caja(1.8, 1, 2, '#c9ced2')
+    //bandas.position.set(-5.9,  -0.4, 0)
 
     maquina.add(metal, gabineteEtiquetas,botones, liso, metal2,cajaNegra, cajaNegra2, cajaNegra3, cajaNegra4, cajaNegra5, 
         cajaNegraRecta, lamp, vitrina, pc, pc1);

@@ -38,8 +38,9 @@ function MaquinaSalida(){
     }
 
     const pc=PC()
-    pc.position.set(0, 2, -3.6)
+    pc.position.set(0, 2, -3.3)
     pc.rotation.y=Math.PI
+    pc.rotation.x=Math.PI/12
 
     maquina.add(EstructuraT(), banda1, elevador, torre, pc);
 

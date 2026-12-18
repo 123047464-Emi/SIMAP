@@ -94,7 +94,7 @@ function BrazoRobot(escala=1, color : string= '#F23F1F'){ //EScala nos sirve par
     muñeca.add(pinza);
 
     //Variables para controlar el movimiento
-    let velocidad=3;
+    let velocidad=2;
     let tiempo=0;
     let tiempoAnterior=0;
 
